@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testpagina image-alt</title>
+    <style>
+      body {
+        background: #ffffff;
+        color: #000000;
+        font: 16px Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Testpagina image-alt</h1>
+      <p>Testpagina met bewuste fouten. Niet verbeteren: expected.json hangt hiervan af.</p>
+
+      <!-- FOUT: het alt-attribuut ontbreekt. -->
+      <img
+        id="img-fout-1"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+        width="80"
+        height="80"
+      />
+
+      <!-- FOUT: alt bevat alleen een spatie. Dat is geen beschrijving en ook niet de lege alt van een decoratieve afbeelding. -->
+      <img
+        id="img-fout-2"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+        width="80"
+        height="80"
+        alt=" "
+      />
+
+      <!-- FOUT: geen alt. De tekst van de link beschrijft de link, niet de afbeelding. -->
+      <a href="https://example.com/">
+        Lees meer
+        <img
+          id="img-fout-3"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+          width="80"
+          height="80"
+        />
+      </a>
+
+      <!-- JUIST: alt met een beschrijving. -->
+      <img
+        id="img-ok-1"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+        width="80"
+        height="80"
+        alt="Blauw vierkant"
+      />
+
+      <!-- JUIST: lege alt, dus uitdrukkelijk decoratief. -->
+      <img
+        id="img-ok-2"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+        width="80"
+        height="80"
+        alt=""
+      />
+
+      <!-- JUIST: role="presentation" verbergt de afbeelding voor hulptechnologie. -->
+      <img
+        id="img-ok-3"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+        width="80"
+        height="80"
+        role="presentation"
+      />
+
+      <!-- JUIST: aria-label geeft de afbeelding een toegankelijke naam. -->
+      <img
+        id="img-ok-4"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+        width="80"
+        height="80"
+        aria-label="Blauw vierkant"
+      />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testpagina color-contrast</title>
+    <style>
+      body {
+        background: #ffffff;
+        color: #000000;
+        font: 16px Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Testpagina color-contrast</h1>
+      <p>Testpagina met bewuste fouten. Niet verbeteren: expected.json hangt hiervan af.</p>
+
+      <!-- FOUT: 4,48:1, net onder de grens van 4,5:1 voor gewone tekst. -->
+      <p id="contrast-fout-1" style="color: #777777; background: #ffffff">Grijze tekst op wit</p>
+
+      <!-- FOUT: 3,99:1. Dezelfde tekstkleur als contrast-ok-1, maar de achtergrond is niet wit. -->
+      <p id="contrast-fout-2" style="color: #767676; background: #f0f0f0">Grijze tekst op lichtgrijs</p>
+
+      <!-- FOUT: 3,24:1. Witte tekst op een te lichte blauwe achtergrond. -->
+      <p id="contrast-fout-3" style="color: #ffffff; background: #1e90ff">Witte tekst op lichtblauw</p>
+
+      <!-- FOUT: 2,85:1. Grote tekst, maar ook de lagere grens van 3:1 wordt niet gehaald. -->
+      <p id="contrast-fout-4" style="color: #999999; background: #ffffff; font-size: 24px">Grote tekst in lichtgrijs</p>
+
+      <!-- FOUT: 3,54:1. 18px en niet vet telt niet als grote tekst, dus 4,5:1 blijft de grens. -->
+      <p id="contrast-fout-5" style="color: #888888; background: #ffffff; font-size: 18px">Tekst van 18px, niet vet</p>
+
+      <!-- JUIST: 4,54:1, net boven de grens van 4,5:1. -->
+      <p id="contrast-ok-1" style="color: #767676; background: #ffffff">Iets donkerder grijs op wit</p>
+
+      <!-- JUIST: 7,84:1. Witte tekst op een donkere blauwe achtergrond. -->
+      <p id="contrast-ok-2" style="color: #ffffff; background: #0b5394">Witte tekst op donkerblauw</p>
+
+      <!-- JUIST: 3,03:1. Vanaf 24px is de tekst groot en volstaat 3:1. -->
+      <p id="contrast-ok-3" style="color: #949494; background: #ffffff; font-size: 24px">Grote tekst in grijs</p>
+
+      <!-- JUIST: 3,54:1. Vette tekst vanaf 18,66px is groot. Vergelijk met contrast-fout-5. -->
+      <p id="contrast-ok-4" style="color: #888888; background: #ffffff; font-size: 19px; font-weight: 700">Vette tekst van 19px</p>
+
+      <!-- JUIST: WCAG 1.4.3 stelt geen contrasteis aan uitgeschakelde bediening. -->
+      <button
+        id="contrast-ok-5"
+        type="button"
+        disabled
+        style="color: #aaaaaa; background: #ffffff"
+      >
+        Uitgeschakelde knop
+      </button>
+    </main>
+  </body>
+</html>

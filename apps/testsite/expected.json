@@ -1,0 +1,32 @@
+{
+  "color-contrast.html": [
+    { "ruleId": "color-contrast", "selector": "#contrast-fout-1" },
+    { "ruleId": "color-contrast", "selector": "#contrast-fout-2" },
+    { "ruleId": "color-contrast", "selector": "#contrast-fout-3" },
+    { "ruleId": "color-contrast", "selector": "#contrast-fout-4" },
+    { "ruleId": "color-contrast", "selector": "#contrast-fout-5" }
+  ],
+  "image-alt.html": [
+    { "ruleId": "image-alt", "selector": "#img-fout-1" },
+    { "ruleId": "image-alt", "selector": "#img-fout-2" },
+    { "ruleId": "image-alt", "selector": "#img-fout-3" }
+  ],
+  "label.html": [
+    { "ruleId": "label", "selector": "#label-fout-1" },
+    { "ruleId": "label", "selector": "#label-fout-2" },
+    { "ruleId": "label", "selector": "#label-fout-3" },
+    { "ruleId": "label", "selector": "#label-fout-4" }
+  ],
+  "button-name.html": [
+    { "ruleId": "button-name", "selector": "#btn-fout-1" },
+    { "ruleId": "button-name", "selector": "#btn-fout-2" },
+    { "ruleId": "button-name", "selector": "#btn-fout-3" }
+  ],
+  "document-title-missing.html": [{ "ruleId": "document-title", "selector": null }],
+  "document-title-empty.html": [{ "ruleId": "document-title", "selector": null }],
+  "forms-http.html": [
+    { "ruleId": "form-http-action", "selector": "#form-fout-1" },
+    { "ruleId": "form-http-action", "selector": "#form-fout-2" },
+    { "ruleId": "form-http-action", "selector": "#formaction-fout-1" }
+  ]
+}

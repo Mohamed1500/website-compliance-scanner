@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testpagina button-name</title>
+    <style>
+      body {
+        background: #ffffff;
+        color: #000000;
+        font: 16px Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Testpagina button-name</h1>
+      <p>Testpagina met bewuste fouten. Niet verbeteren: expected.json hangt hiervan af.</p>
+
+      <!-- FOUT: alleen een verborgen icoon, dus geen naam. -->
+      <button id="btn-fout-1" type="button">
+        <svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg>
+      </button>
+
+      <!-- FOUT: de afbeelding is decoratief, dus de knop heeft geen naam. -->
+      <button id="btn-fout-2" type="button">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+          width="16"
+          height="16"
+          alt=""
+        />
+      </button>
+
+      <!-- FOUT: een leeg aria-label telt niet als naam. -->
+      <button id="btn-fout-3" type="button" aria-label="">
+        <svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg>
+      </button>
+
+      <!-- JUIST: zichtbare tekst. -->
+      <button id="btn-ok-1" type="button">Opslaan</button>
+
+      <!-- JUIST: aria-label geeft de icoonknop een naam. -->
+      <button id="btn-ok-2" type="button" aria-label="Sluiten">
+        <svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg>
+      </button>
+
+      <!-- JUIST: title geeft een naam als er niets anders is. -->
+      <button id="btn-ok-3" type="button" title="Zoeken">
+        <svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg>
+      </button>
+
+      <!-- JUIST: de alt van de afbeelding wordt de naam van de knop. -->
+      <button id="btn-ok-4" type="button">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E"
+          width="16"
+          height="16"
+          alt="Afdrukken"
+        />
+      </button>
+    </main>
+  </body>
+</html>

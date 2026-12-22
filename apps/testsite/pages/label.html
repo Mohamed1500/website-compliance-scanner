@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testpagina label</title>
+    <style>
+      body {
+        background: #ffffff;
+        color: #000000;
+        font: 16px Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Testpagina label</h1>
+      <p>Testpagina met bewuste fouten. Niet verbeteren: expected.json hangt hiervan af.</p>
+
+      <!-- FOUT: geen enkel label. -->
+      <p><input id="label-fout-1" type="text" /></p>
+
+      <!-- FOUT: er staat tekst naast het veld, maar die is niet gekoppeld. -->
+      <p><span>Voornaam</span> <input id="label-fout-2" type="text" /></p>
+
+      <!-- FOUT: for wijst naar een id dat niet bestaat. -->
+      <p><label for="bestaat-niet">E-mail</label> <input id="label-fout-3" type="email" /></p>
+
+      <!-- FOUT: ook een textarea heeft een label nodig. -->
+      <p><textarea id="label-fout-4"></textarea></p>
+
+      <!-- JUIST: label gekoppeld met for. -->
+      <p><label for="label-ok-1">Achternaam</label> <input id="label-ok-1" type="text" /></p>
+
+      <!-- JUIST: het veld staat binnen het label. -->
+      <p>
+        <label>Stad <input id="label-ok-2" type="text" /></label>
+      </p>
+
+      <!-- JUIST: aria-label geeft het veld een naam. -->
+      <p><input id="label-ok-3" type="text" aria-label="Zoeken" /></p>
+
+      <!-- JUIST: aria-labelledby wijst naar bestaande tekst. -->
+      <p>
+        <span id="telefoon-tekst">Telefoon</span>
+        <input id="label-ok-4" type="tel" aria-labelledby="telefoon-tekst" />
+      </p>
+    </main>
+  </body>
+</html>

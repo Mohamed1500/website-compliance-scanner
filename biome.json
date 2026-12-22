@@ -2,5 +2,11 @@
   "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "files": { "includes": ["**", "!**/dist", "!**/coverage", "!pnpm-lock.yaml"] },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100, "lineEnding": "lf" },
-  "javascript": { "formatter": { "quoteStyle": "single" } }
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "overrides": [
+    {
+      "includes": ["apps/testsite/pages/**"],
+      "linter": { "rules": { "a11y": "off" } }
+    }
+  ]
 }
