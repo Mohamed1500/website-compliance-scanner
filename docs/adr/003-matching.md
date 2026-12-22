@@ -34,5 +34,5 @@ De werking staat in [matching.md](../matching.md).
 
 ## Gevolgen
 
-- De startwaarden zijn niet afgesteld. Resultaten zijn pas geldig na kaarten #17 en #18.
+- De startwaarden zijn vervangen na het afstellen in kaart #18. Selector en tag kregen gewicht 0, dus er tellen nog vijf kenmerken mee. Zie de resultaten in [matching.md](../matching.md).
 - Het algoritme vergelijkt elk paar binnen een regel. Bij duizenden problemen op één pagina wordt dat traag.

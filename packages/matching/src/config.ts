@@ -13,8 +13,11 @@ export interface MatchConfig {
   threshold: number;
 }
 
-/** Startwaarden, nog niet afgesteld. Dat gebeurt op de afstelset van de mutatieset (#17 en #18). */
+/**
+ * Afgesteld op de afstelset van de mutatieset (#18), met `pnpm --filter @wcs/evaluation afstellen`.
+ * Selector en tag staan uit: het DOM-pad zegt al waar het element staat. Zie docs/matching.md.
+ */
 export const DEFAULT_CONFIG: MatchConfig = {
-  weights: { selector: 1, domPath: 1, tag: 1, id: 1, classes: 1, attributes: 1, text: 1 },
-  threshold: 0.5,
+  weights: { selector: 0, domPath: 1, tag: 0, id: 1, classes: 1, attributes: 1, text: 1 },
+  threshold: 0.65,
 };
