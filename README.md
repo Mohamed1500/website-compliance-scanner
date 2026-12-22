@@ -1,0 +1,50 @@
+# Website Compliance Scanner
+
+Final Work van Adam Jaidi, Ilyas Fariss en Mohamed Machmache (Erasmushogeschool Brussel, Toegepaste Informatica).
+
+De app scant één URL op vijf toegankelijkheidsregels en vijf securitychecks, bewaart het resultaat en toont bij een volgende scan welke problemen nieuw, opgelost of nog aanwezig zijn.
+
+## Nodig
+
+- [Node.js 24](https://nodejs.org/en/download)
+- pnpm: `npm install -g pnpm`
+- Docker Desktop, en die moet draaien
+
+## Lokaal starten
+
+Kopieer eerst `.env.example` naar `.env` en vul de drie waarden in. Kies zelf een wachtwoord, het geldt alleen op je eigen pc. Daarna, in de map van het project:
+
+```
+pnpm install
+docker compose up -d --wait
+pnpm dev
+```
+
+- Frontend: http://localhost:5173
+- API: http://localhost:3000/health
+
+## Structuur
+
+| Map                   | Inhoud                                         | Eigenaar      |
+| --------------------- | ---------------------------------------------- | ------------- |
+| `packages/shared`     | Gedeelde types, zoals `Finding`                | Adam          |
+| `packages/engine`     | Playwright en axe-core                         | Ilyas         |
+| `packages/security`   | SSRF-beveiliging, headerparser, formuliercheck | Mohamed       |
+| `packages/matching`   | Vergelijken van twee scans                     | Adam          |
+| `packages/evaluation` | Metingen van detectie en matching              | Adam en Ilyas |
+| `apps/api`            | Fastify-API                                    | Mohamed       |
+| `apps/web`            | React-frontend                                 | Mohamed       |
+| `apps/testsite`       | Testsite met ground truth                      | Ilyas         |
+| `docs`                | Ontwerpkeuzes en resultaten                    | Iedereen      |
+
+## Afspraken
+
+- Niemand pusht rechtstreeks naar `main`.
+- Eén Trello-kaart is één branch en één pull request. Branchnaam: `feat/<kaartnummer>-<korte-naam>`.
+- Elke pull request krijgt een review van een teamgenoot, en de CI moet groen zijn.
+- Draai `pnpm check` voor je pusht. `pnpm format` zet de opmaak goed.
+- Wachtwoorden en API-keys staan alleen in `.env`, nooit in de repo.
+
+## Zichtbaarheid van de repo
+
+Nog te beslissen door Mohamed: privé of publiek.

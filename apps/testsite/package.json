@@ -1,0 +1,5 @@
+{
+  "name": "@wcs/testsite",
+  "private": true,
+  "type": "module"
+}

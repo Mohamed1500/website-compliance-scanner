@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Geheimen: nooit committen
+.env
+.env.*
+!.env.example
+
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json

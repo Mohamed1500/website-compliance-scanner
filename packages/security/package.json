@@ -1,0 +1,6 @@
+{
+  "name": "@wcs/security",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts"
+}
