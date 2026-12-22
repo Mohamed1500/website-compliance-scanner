@@ -1,4 +1,5 @@
 import type { IdentifiedFinding, MatchResult } from '@wcs/shared';
+import { isViolation } from './is-violation.ts';
 
 /**
  * Eenvoudige vergelijking: twee findings horen samen als de regel en de selector exact gelijk zijn.
@@ -27,11 +28,6 @@ export function matchBaseline(
 
   result.opgelost = [...beschikbaar.values()].flat();
   return result;
-}
-
-/** Twijfelgevallen van axe-core (`incomplete`) tellen niet als overtreding. */
-function isViolation(finding: IdentifiedFinding): boolean {
-  return finding.outcome === 'violation';
 }
 
 function keyOf(finding: IdentifiedFinding): string {
