@@ -232,7 +232,11 @@ importers:
 
   packages/evaluation: {}
 
-  packages/matching: {}
+  packages/matching:
+    dependencies:
+      '@wcs/shared':
+        specifier: workspace:*
+        version: link:../shared
 
   packages/security: {}
 
