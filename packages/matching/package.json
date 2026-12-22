@@ -2,5 +2,8 @@
   "name": "@wcs/matching",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts"
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@wcs/shared": "workspace:*"
+  }
 }
