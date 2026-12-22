@@ -2,5 +2,15 @@
   "name": "@wcs/evaluation",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts"
+  "exports": "./src/index.ts",
+  "scripts": {
+    "mutatieset": "node src/mutatieset/cli.ts"
+  },
+  "dependencies": {
+    "@wcs/shared": "workspace:*",
+    "jsdom": "31.3.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0"
+  }
 }

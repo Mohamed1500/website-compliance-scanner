@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Bronpagina voor de mutatieset. data-fout noemt de regel die op dat element overtreden wordt. Niet verbeteren. -->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact</title>
+    <style>
+      body { background: #ffffff; color: #000000; font: 16px Arial, sans-serif; }
+      .hulp { color: #888888; }
+      .veld { margin: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Contact</h1>
+      <form class="formulier" id="contactformulier" action="http://example.com/contact" method="post" data-fout="form-http-action">
+        <div class="veld">
+          <span>Voornaam</span>
+          <input class="invoer" type="text" name="voornaam" data-fout="label" />
+        </div>
+        <div class="veld">
+          <span>Achternaam</span>
+          <input class="invoer" type="text" name="achternaam" data-fout="label" />
+        </div>
+        <div class="veld">
+          <label for="email">E-mail</label>
+          <input class="invoer" id="email" type="email" name="email" />
+          <p class="hulp" data-fout="color-contrast">We delen je adres met niemand.</p>
+        </div>
+        <div class="veld">
+          <textarea class="invoer groot" id="bericht" name="bericht" data-fout="label"></textarea>
+          <p class="hulp" data-fout="color-contrast">Hoogstens duizend tekens.</p>
+        </div>
+        <button class="knop" type="submit">Verstuur</button>
+      </form>
+      <form class="nieuwsbrief" action="http://example.com/nieuwsbrief" method="post" data-fout="form-http-action">
+        <label>E-mail voor de nieuwsbrief <input class="invoer" type="email" name="nieuwsbrief" /></label>
+        <button class="knop" type="submit">Inschrijven</button>
+      </form>
+    </main>
+  </body>
+</html>

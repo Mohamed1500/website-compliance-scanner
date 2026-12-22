@@ -5,7 +5,7 @@
   "javascript": { "formatter": { "quoteStyle": "single" } },
   "overrides": [
     {
-      "includes": ["apps/testsite/pages/**"],
+      "includes": ["apps/testsite/pages/**", "packages/evaluation/bronpaginas/**"],
       "linter": { "rules": { "a11y": "off" } }
     }
   ]

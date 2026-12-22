@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Bronpagina voor de mutatieset. data-fout noemt de regel die op dat element overtreden wordt. Niet verbeteren. -->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard</title>
+    <style>
+      body { background: #ffffff; color: #000000; font: 16px Arial, sans-serif; }
+      .status { color: #909090; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Taken</h1>
+      <div class="balk">
+        <input class="filter" id="filter" type="text" name="filter" data-fout="label" />
+        <button class="knop" id="ververs" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button>
+      </div>
+      <table class="taken">
+        <tbody>
+          <tr class="rij">
+            <td class="cel">Verslag schrijven</td>
+            <td class="cel"><span class="status" data-fout="color-contrast">Nog te doen</span></td>
+            <td class="cel"><input class="kies" type="checkbox" name="kies" data-fout="label" /></td>
+            <td class="cel"><button class="knop klein" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button></td>
+          </tr>
+          <tr class="rij">
+            <td class="cel">Demo voorbereiden</td>
+            <td class="cel"><span class="status" data-fout="color-contrast">Bezig</span></td>
+            <td class="cel"><input class="kies" type="checkbox" name="kies" data-fout="label" /></td>
+            <td class="cel"><button class="knop klein" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button></td>
+          </tr>
+          <tr class="rij">
+            <td class="cel">Code nakijken</td>
+            <td class="cel"><span class="status" style="color: #222222">Klaar</span></td>
+            <td class="cel"><input class="kies" type="checkbox" name="kies" data-fout="label" /></td>
+            <td class="cel"><button class="knop klein" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
