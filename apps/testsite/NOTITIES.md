@@ -33,6 +33,20 @@ Elke gevonden fout is ook de verwachte fout (zelfde regel en element). Er waren 
 - Tekst op een verloop of achtergrondafbeelding komt bij `incomplete`, niet bij `violations`. Zulke gevallen staan hier niet in.
 - De regel `label` keurt een veld met alleen een placeholder goed. Dat geval staat hier niet in.
 
-## Afwijkingen in axe DevTools
+## Nacontrole met de volledige regelset
 
-Nog in te vullen na de handmatige controle in Chrome.
+Op 22 december 2026 draaide axe-core 4.14.1 op elke pagina met alle 90 standaardregels, inclusief de best practices. Dat gebeurde via een script in Chromium 159, op 1280 en op 390 pixels breed.
+
+| Pagina                        | Gemeld                  | Afwijking                            |
+| ----------------------------- | ----------------------- | ------------------------------------ |
+| `color-contrast.html`         | 5 keer `color-contrast` | geen                                 |
+| `image-alt.html`              | 3 keer `image-alt`      | geen                                 |
+| `label.html`                  | 4 keer `label`          | geen                                 |
+| `button-name.html`            | 3 keer `button-name`    | geen                                 |
+| `document-title-missing.html` | 1 keer `document-title` | geen                                 |
+| `document-title-empty.html`   | 1 keer `document-title` | geen                                 |
+| `forms-http.html`             | niets                   | geen, axe heeft hier geen regel voor |
+
+De gemelde elementen zijn precies die uit `expected.json`. Andere regels meldden niets en er waren geen onbesliste resultaten.
+
+**Niet gedaan:** de pagina's zijn niet geopend met de browserextensie axe DevTools. Die gebruikt ook axe-core, maar kan een andere versie of andere instellingen hebben.
