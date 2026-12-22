@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testpagina formulieren naar http</title>
+    <style>
+      body {
+        background: #ffffff;
+        color: #000000;
+        font: 16px Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Testpagina formulieren naar http</h1>
+      <p>Testpagina met bewuste fouten. Niet verbeteren: expected.json hangt hiervan af. De knoppen niet gebruiken.</p>
+
+      <!-- FOUT: het formulier verstuurt onversleuteld. -->
+      <form id="form-fout-1" action="http://example.com/login" method="post">
+        <button type="submit">Versturen 1</button>
+      </form>
+
+      <!-- FOUT: een protocol is niet hoofdlettergevoelig, dus dit is ook http. -->
+      <form id="form-fout-2" action="HTTP://example.com/login" method="post">
+        <button type="submit">Versturen 2</button>
+      </form>
+
+      <!-- JUIST: het formulier verstuurt versleuteld. -->
+      <form id="form-ok-1" action="https://example.com/login" method="post">
+        <button type="submit">Versturen 3</button>
+      </form>
+
+      <!-- Het formulier zelf is JUIST. De eerste knop is FOUT: formaction vervangt de action door http. De tweede knop is JUIST. -->
+      <form id="form-ok-2" action="https://example.com/login" method="post">
+        <button id="formaction-fout-1" type="submit" formaction="http://example.com/x">Versturen 4</button>
+        <button id="formaction-ok-1" type="submit" formaction="https://example.com/x">Versturen 5</button>
+      </form>
+
+      <!-- JUIST: een gewone link naar http is geen formulier. -->
+      <p><a id="link-ok-1" href="http://example.com/">Gewone link</a></p>
+    </main>
+  </body>
+</html>
