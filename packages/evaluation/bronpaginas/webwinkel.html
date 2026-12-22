@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- Bronpagina voor de mutatieset. data-fout noemt de regel die op dat element overtreden wordt. Niet verbeteren. -->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webwinkel</title>
+    <style>
+      body { background: #ffffff; color: #000000; font: 16px Arial, sans-serif; }
+      .prijs { color: #8a8a8a; }
+      .producten { list-style: none; }
+    </style>
+  </head>
+  <body>
+    <header class="kop">
+      <a class="logo" href="/">Fietsenwinkel</a>
+      <input class="zoekveld" id="zoeken" type="search" name="q" data-fout="label" />
+    </header>
+    <main>
+      <h1>Onze fietsen</h1>
+      <ul class="producten">
+        <li class="product">
+          <img class="foto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E" width="80" height="80" alt="Rode stadsfiets" />
+          <h2 class="naam">Stadsfiets</h2>
+          <p class="prijs" data-fout="color-contrast">450 euro</p>
+          <button class="knop knop-hart" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button>
+        </li>
+        <li class="product">
+          <img class="foto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E" width="80" height="80" data-fout="image-alt" />
+          <h2 class="naam">Koersfiets</h2>
+          <p class="prijs" data-fout="color-contrast">1200 euro</p>
+          <button class="knop knop-hart" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button>
+        </li>
+        <li class="product">
+          <img class="foto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E" width="80" height="80" data-fout="image-alt" />
+          <h2 class="naam">Bakfiets</h2>
+          <p class="prijs" style="color: #333333">2100 euro</p>
+          <button class="knop knop-hart" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button>
+        </li>
+        <li class="product">
+          <img class="foto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E" width="80" height="80" alt="Kleine fiets" />
+          <h2 class="naam">Kinderfiets</h2>
+          <p class="prijs" data-fout="color-contrast">180 euro</p>
+          <button class="knop knop-hart" type="button" aria-label="Bewaar Kinderfiets"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button>
+        </li>
+      </ul>
+    </main>
+    <footer class="voet">
+      <a class="link" href="/voorwaarden">Voorwaarden</a>
+    </footer>
+  </body>
+</html>

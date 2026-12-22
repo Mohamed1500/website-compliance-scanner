@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Bronpagina voor de mutatieset. data-fout noemt de regel die op dat element overtreden wordt. Niet verbeteren. -->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nieuws</title>
+    <style>
+      body { background: #ffffff; color: #000000; font: 16px Arial, sans-serif; }
+      .datum { color: #999999; }
+      .label { color: #ffffff; background: #1e90ff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Nieuws</h1>
+      <p class="label" id="uitgelicht" data-fout="color-contrast">Uitgelicht deze week</p>
+      <article class="bericht">
+        <h2 class="titel"><a href="/nieuws/nieuwe-brug-open">Nieuwe brug open</a></h2>
+        <p class="datum" data-fout="color-contrast">Maandag 7 december</p>
+        <img class="beeld" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E" width="80" height="80" data-fout="image-alt" />
+        <p class="intro">De brug over het kanaal is klaar.</p>
+      </article>
+      <article class="bericht">
+        <h2 class="titel"><a href="/nieuws/markt-verhuist">Markt verhuist</a></h2>
+        <p class="datum" data-fout="color-contrast">Dinsdag 8 december</p>
+        <img class="beeld" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E" width="80" height="80" alt="Kraampjes op het plein" />
+        <p class="intro">De markt staat voortaan op het plein.</p>
+      </article>
+      <article class="bericht">
+        <h2 class="titel"><a href="/nieuws/bibliotheek-langer-open">Bibliotheek langer open</a></h2>
+        <p class="datum" style="color: #444444">Woensdag 9 december</p>
+        <img class="beeld" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E" width="80" height="80" data-fout="image-alt" />
+        <p class="intro">Ook op zondag kan je er terecht.</p>
+      </article>
+      <article class="bericht">
+        <h2 class="titel"><a href="/nieuws/zwembad-vernieuwd">Zwembad vernieuwd</a></h2>
+        <p class="datum" data-fout="color-contrast">Donderdag 10 december</p>
+        <img class="beeld" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23336699'/%3E%3C/svg%3E" width="80" height="80" alt="" />
+        <p class="intro">Het water is nu twee graden warmer.</p>
+      </article>
+      <div class="acties">
+        <button class="knop" id="vorige" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button>
+        <button class="knop" id="volgende" type="button" data-fout="button-name"><svg aria-hidden="true" width="16" height="16"><rect width="16" height="16" /></svg></button>
+      </div>
+    </main>
+  </body>
+</html>
