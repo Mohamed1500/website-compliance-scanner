@@ -204,7 +204,11 @@ importers:
         specifier: 5.12.10
         version: 5.12.10
 
-  apps/testsite: {}
+  apps/testsite:
+    dependencies:
+      fastify:
+        specifier: 5.12.10
+        version: 5.12.10
 
   apps/web:
     dependencies:

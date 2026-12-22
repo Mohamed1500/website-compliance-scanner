@@ -22,6 +22,7 @@ pnpm dev
 
 - Frontend: http://localhost:5173
 - API: http://localhost:3000/health
+- Testsite: http://localhost:4000/pages/label.html (zie [apps/testsite](apps/testsite/README.md))
 
 ## Structuur
 
