@@ -27,7 +27,7 @@ Daarvoor volstaat een terminal. Hoe iemand het product gebruikt, tonen we met ee
 | ------------------------------------- | ----------------------------------------------------------------- | -------- |
 | Scanner voor een willekeurige URL     | Niet gestart. Er is alleen een tijdelijke scan voor de mutatieset | #6, #7   |
 | Header- en formuliercheck             | Niet gestart                                                      | #8, #9   |
-| SSRF-beveiliging                      | Niet gestart                                                      | #3       |
+| SSRF-beveiliging                      | Gebouwd en getest, wacht op review                                | #3       |
 | Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health`  | #10, #11 |
 | Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is    | #14      |
 
@@ -41,7 +41,7 @@ Het gesprek heeft drie delen:
 | 2. Prototype     | Hoe de gebruiker het product gebruikt, en hoe we hetzelfde probleem herkennen in twee scans | Het Figma-prototype en de drie niveaus hieronder                                         |
 | 3. Wat is gedaan | Wat werkt, wie het maakte en wie het nakeek, met de eerste cijfers                          | "Wat werkt al?", [hoofdstuk 5](05-onderzoek-en-evaluatie.md), Trello en de pull requests |
 
-Bij de architectuur zeggen we telkens welke delen al bestaan en welke alleen ontworpen zijn. Hoofdstuk 3 is kaart A3 en moet nog geschreven worden.
+Bij de architectuur zeggen we telkens welke delen al bestaan en welke alleen ontworpen zijn. Dat staat in [hoofdstuk 3](03-architectuur.md).
 
 **Minimum voor januari:** de architectuur, het klikbare Figma-prototype en niveau 1 (`pnpm demo`).
 
@@ -123,19 +123,19 @@ De reden is de volgorde. We bouwden eerst de matching en de meting, omdat dat he
 
 De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, zodat er ook tijd is om te studeren voor de examens. Trello heeft de actuele data en verdeling.
 
-| Tegen            | Wat                                                             | Wie                     |
-| ---------------- | --------------------------------------------------------------- | ----------------------- |
-| 29 december      | Analyse A1 en A2                                                | Ilyas                   |
-| 29 december      | Analyse A3 en A4                                                | Mohamed                 |
-| Klaar            | Analyse A5 en A6                                                | Adam                    |
-| 2 januari        | Analyse samenvoegen en nalezen (#28)                            | Adam, iedereen leest na |
-| 30 december      | Figma-prototype nakijken en aanpassen (#31)                     | Adam, met het team      |
-| Voor de demo     | Niveau 1: `pnpm demo` testen op Windows (het commando is klaar) | Adam                    |
-| Voor de demo     | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)           | Ilyas                   |
-| Voor de demo     | Niveau 2: twee scans vergelijken, na #7                         | Adam                    |
-| Als er tijd is   | #8 en #9, daarna #3, #10, #11 en #14                            | Mohamed                 |
-| Na de scanner    | Detectie meten (#13)                                            | Ilyas                   |
-| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                    | Adam, met het team      |
+| Tegen            | Wat                                                             | Wie                      |
+| ---------------- | --------------------------------------------------------------- | ------------------------ |
+| Klaar            | Analyse A1 en A2                                                | Ilyas                    |
+| Klaar            | Analyse A3 en A4                                                | Mohamed                  |
+| Klaar            | Analyse A5 en A6                                                | Adam                     |
+| 2 januari        | Analyse samenvoegen en nalezen (#28)                            | Ilyas, iedereen leest na |
+| 30 december      | Figma-prototype nakijken en aanpassen (#31)                     | Adam, met het team       |
+| Voor de demo     | Niveau 1: `pnpm demo` testen op Windows (het commando is klaar) | Adam                     |
+| Voor de demo     | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)           | Ilyas                    |
+| Voor de demo     | Niveau 2: twee scans vergelijken, na #7                         | Adam                     |
+| Als er tijd is   | #3 mergen, #8 en #9, daarna #10, #11 en #14                     | Mohamed                  |
+| Na de scanner    | Detectie meten (#13)                                            | Ilyas                    |
+| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                    | Adam, met het team       |
 
 De datum van het gesprek kennen we nog niet. We weten alleen dat het na de kerstvakantie is.
 
