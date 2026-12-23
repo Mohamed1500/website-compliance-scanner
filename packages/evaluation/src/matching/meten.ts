@@ -78,6 +78,6 @@ function deel(aantal: number, totaal: number): number {
   return totaal === 0 ? 0 : aantal / totaal;
 }
 
-function sleutel(finding: IdentifiedFinding): string {
+export function sleutel(finding: IdentifiedFinding): string {
   return `${finding.ruleId} ${finding.element?.domPath}`;
 }

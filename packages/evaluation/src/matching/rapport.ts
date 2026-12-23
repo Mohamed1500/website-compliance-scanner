@@ -128,12 +128,12 @@ function oordeel(verschil: number): string {
   return `${verschil > 0 ? 'beter' : '**slechter**'} (${(verschil * 100).toFixed(1).replace('.', ',')})`;
 }
 
-function procent(waarde: number): string {
+export function procent(waarde: number): string {
   return `${(waarde * 100).toFixed(1).replace('.', ',')}%`;
 }
 
 /** Gelijke kolombreedtes, zodat de tabel ook als gewone tekst en voor Biome in orde is. */
-function tabel(koppen: string[], rijen: string[][]): string {
+export function tabel(koppen: string[], rijen: string[][]): string {
   const breedtes = koppen.map((kop, i) =>
     Math.max(kop.length, ...rijen.map((rij) => rij[i]?.length ?? 0)),
   );
