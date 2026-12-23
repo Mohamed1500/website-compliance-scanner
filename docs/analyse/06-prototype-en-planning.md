@@ -1,0 +1,138 @@
+# 6. Prototype en planning
+
+Dit hoofdstuk legt vast wat we in januari tonen, wat daarvoor nog ontbreekt en wat naar semester 2 gaat. Stand: 23 december 2026. De scope en de verdeling zijn een voorstel tot het team akkoord is.
+
+## Doel van het prototype
+
+Het prototype moet één ding bewijzen: **we herkennen hetzelfde probleem in twee scans, ook als de HTML intussen veranderd is.** Dat is het moeilijkste deel van het project. Een formulier en een database zijn ook nodig, maar daarvan weten we dat ze te bouwen zijn.
+
+Een terminal volstaat. Een mooie frontend bewijst niets over de matching.
+
+## Wat werkt al?
+
+| Onderdeel             | Wat kan het?                                                            | Kaart    |
+| --------------------- | ----------------------------------------------------------------------- | -------- |
+| Repo en CI            | Controleert opmaak, types en tests bij elke pull request                | #1       |
+| Finding-contract      | Eén vaste vorm voor elk gevonden probleem                               | #2       |
+| Testsite              | Zeven pagina's met 20 bewuste fouten, en instelbare securityheaders     | #4, #12  |
+| Baseline en algoritme | Verdelen problemen in nieuw, opgelost en nog aanwezig                   | #15, #16 |
+| Mutatieset            | 67 paren van een oude en een gewijzigde pagina, met het juiste antwoord | #17      |
+| Meting                | Vergelijkt baseline en algoritme en schrijft een rapport                | #18      |
+
+## Wat werkt nog niet?
+
+| Onderdeel                             | Stand                                                             | Kaart    |
+| ------------------------------------- | ----------------------------------------------------------------- | -------- |
+| Scanner voor een willekeurige URL     | Niet gestart. Er is alleen een tijdelijke scan voor de mutatieset | #6, #7   |
+| Header- en formuliercheck             | Niet gestart                                                      | #8, #9   |
+| SSRF-beveiliging                      | Niet gestart                                                      | #3       |
+| Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health`  | #10, #11 |
+| Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is    | #14      |
+
+## Wat tonen we in januari?
+
+Het gesprek heeft drie delen:
+
+| Deel             | Wat tonen we?                                                                        | Waar staat het?                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| 1. Architectuur  | Uit welke delen het systeem bestaat, hoe een scan verloopt en waarom we dat zo kozen | Hoofdstuk 3, [datamodel](../datamodel.md) en de [ADR's](../adr)                          |
+| 2. Prototype     | Hetzelfde probleem herkennen in twee scans                                           | De drie niveaus hieronder                                                                |
+| 3. Wat is gedaan | Wat werkt, wie het maakte en wie het nakeek, met de eerste cijfers                   | "Wat werkt al?", [hoofdstuk 5](05-onderzoek-en-evaluatie.md), Trello en de pull requests |
+
+Bij de architectuur zeggen we telkens welke delen al bestaan en welke alleen ontworpen zijn. Hoofdstuk 3 is kaart A3 en moet nog geschreven worden.
+
+### Drie niveaus voor het prototype
+
+Voor het prototype werken we in drie niveaus. Elk niveau is op zich te tonen, dus een vertraging in het volgende niveau breekt de demo niet.
+
+#### Niveau 1: minimum
+
+De vergelijking op de mutatieset, in de terminal.
+
+1. Toon een oude en een gewijzigde pagina naast elkaar in de browser.
+2. Vergelijk ze met de baseline en met ons algoritme.
+3. Toon de cijfers over de hele testset.
+
+Goed voorbeeld: de pagina `webwinkel` met een extra div rond elk fout element. Er zijn 9 problemen en er is er geen enkel opgelost of bijgekomen.
+
+| Versie          | Nog aanwezig | Nieuw | Opgelost |
+| --------------- | ------------ | ----- | -------- |
+| Juist antwoord  | 9            | 0     | 0        |
+| Baseline        | 1            | 8     | 8        |
+| Eigen algoritme | 9            | 0     | 0        |
+
+**Ontbreekt nog:** een klein commando dat de vergelijking van één paar toont. De pagina's, de vergelijking en de cijfers bestaan al.
+
+#### Niveau 2: doel
+
+Een echte scan van onze eigen testsite, van begin tot eind.
+
+1. Scan een pagina van de testsite.
+2. Wijzig de pagina.
+3. Scan opnieuw.
+4. Toon wat nieuw, opgelost en nog aanwezig is.
+
+**Ontbreekt nog:**
+
+- de scanner (#6) en de vijf toegankelijkheidsregels (#7);
+- een commando dat twee scans bewaart en vergelijkt. Een JSON-bestand volstaat zolang er geen database is.
+
+De headerparser (#8) en de formuliercheck (#9) maken dit niveau vollediger: dan tonen we ook securityproblemen. Ze houden de demo niet tegen.
+
+#### Niveau 3: als er tijd over is
+
+- SSRF-beveiliging (#3), met een geblokkeerde URL in de demo.
+- Database en API (#10, #11).
+- Eén eenvoudige pagina met de vergelijkingstabel (#14).
+
+**Vaste grens:** zolang #3 niet af is, scannen we alleen onze eigen testsite. We geven tijdens de demo geen vreemde URL in.
+
+## Verschil met ons projectvoorstel
+
+In V4 staat voor januari een volledige MVP: tien controles, SSRF-beveiliging, opslag en een vergelijkingstabel. Niveau 1 en 2 zijn minder dan dat.
+
+De reden is de volgorde. We bouwden eerst de matching en de meting, omdat dat het moeilijkste deel is. Daarnaast vraagt deze fase een analyse, en die krijgt nu voorrang op code. We schrappen niets uit V4: wat in januari niet af is, komt aan het begin van semester 2. Dat zeggen we zelf in het gesprek.
+
+## Planning
+
+De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, zodat er ook tijd is om te studeren voor de examens. Trello heeft de actuele data en verdeling.
+
+| Tegen            | Wat                                                   | Wie                     |
+| ---------------- | ----------------------------------------------------- | ----------------------- |
+| 29 december      | Analyse A1 en A2                                      | Ilyas                   |
+| 29 december      | Analyse A3 en A4                                      | Mohamed                 |
+| 29 december      | Analyse A5 en A6                                      | Adam                    |
+| 2 januari        | Analyse samenvoegen en nalezen (#28)                  | Adam, iedereen leest na |
+| Voor de demo     | Niveau 1: commando voor één paar                      | Adam                    |
+| Voor de demo     | Niveau 2: scanner en toegankelijkheidsregels (#6, #7) | Ilyas                   |
+| Voor de demo     | Niveau 2: twee scans vergelijken, na #7               | Adam                    |
+| Als er tijd is   | #8 en #9, daarna #3, #10, #11 en #14                  | Mohamed                 |
+| Na de scanner    | Detectie meten (#13)                                  | Ilyas                   |
+| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)          | Adam, met het team      |
+
+De datum van het gesprek kennen we nog niet. We weten alleen dat het na de kerstvakantie is.
+
+**Beslismoment: 2 januari.** Werken #6 en #7 dan nog niet, dan tonen we niveau 1 en stoppen we niveau 2 niet meer in de demo.
+
+## Naar semester 2
+
+1. Wat van de MVP nog ontbreekt, met de SSRF-beveiliging eerst.
+2. Stabiliteitstest op echte pagina's (#19). Die heeft de SSRF-beveiliging nodig.
+3. Vergelijking met bestaande tools (#22, #23).
+4. Matching verbeteren op de zwakke plekken uit [hoofdstuk 5](05-onderzoek-en-evaluatie.md).
+
+Buiten scope blijven: meerdere pagina's crawlen, extra regels, accounts, trendgrafieken en uitgebreide rapporten.
+
+## Risico's
+
+| Risico                                   | Wat doen we?                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------- |
+| De scanner is niet op tijd klaar         | We tonen niveau 1. Dat hangt niet van de scanner af                 |
+| De demo faalt live                       | We nemen vooraf een video op                                        |
+| Kevin of Rikkert vraagt een andere scope | We passen dit hoofdstuk en Trello aan binnen 24 uur na het antwoord |
+| De cijfers lijken te mooi                | We tonen ook de afstelset en de paren waar het algoritme fout gaat  |
+
+## Link met de learning outcomes
+
+- **#eigen planning maken en volgen:** vaste data, een beslismoment en een plan als iets niet lukt.
+- **#iteratief proces:** elk niveau werkt op zich en bouwt voort op het vorige.
