@@ -7,7 +7,8 @@
     "mutatieset": "node src/mutatieset/cli.ts",
     "scan:mutatieset": "node src/matching/scan-cli.ts",
     "afstellen": "node src/matching/afstellen-cli.ts",
-    "eval:matching": "node src/matching/rapport-cli.ts"
+    "eval:matching": "node src/matching/rapport-cli.ts",
+    "demo": "node src/matching/demo-cli.ts"
   },
   "dependencies": {
     "@axe-core/playwright": "4.14.1",

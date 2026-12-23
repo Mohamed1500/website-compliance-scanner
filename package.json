@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "demo": "pnpm --silent --filter @wcs/evaluation demo",
     "build": "pnpm --filter @wcs/web build",
     "lint": "biome lint .",
     "format": "biome format --write .",

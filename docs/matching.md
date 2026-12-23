@@ -112,6 +112,17 @@ We passen de gewichten nu niet meer aan op basis van de testset. Anders meten we
 
 ### Zelf uitvoeren
 
+Demo van één paar in de terminal:
+
+```sh
+pnpm demo                                  # webwinkel met een extra div
+pnpm demo button-name--andere-volgorde     # hier gaat ons algoritme fout
+```
+
+De demo toont per probleem het juiste antwoord, wat de baseline zegt en wat ons algoritme zegt. Daaronder staan de cijfers van de testset. Open het getoonde `index.html` om de oude en de nieuwe pagina naast elkaar te zien. Er is geen internet, Playwright-browser of database nodig. Met een onbekende naam krijg je de lijst van alle 67 paren.
+
+Voor de meting zelf:
+
 | Commando (`pnpm --filter @wcs/evaluation ...`) | Wat doet het?                                                                        |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------ |
 | `scan:mutatieset`                              | Scant de mutatieset in Chromium en bewaart de findings in `packages/evaluation/data` |
