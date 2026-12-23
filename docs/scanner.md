@@ -1,8 +1,8 @@
 # Scanner
 
-Trello #6. Code: `packages/engine/src`.
+Trello #6 en #7. Code: `packages/engine/src`.
 
-De scanner opent één URL in een onzichtbare browser en geeft de geladen pagina door aan de controles. De controles zelf horen bij #7 (axe-core), #8 (headers) en #9 (formulieren).
+De scanner opent één URL in een onzichtbare browser en geeft de geladen pagina door aan de controles. De vijf WCAG-regels (#7) zitten er al in. De headers (#8) en formulieren (#9) volgen.
 
 ## Wat gebeurt er bij een scan?
 
@@ -32,6 +32,17 @@ else result.errorCode; // waarom de scan mislukte
 
 `scanPage` gooit nooit een fout. Zo kan een mislukte scan de API niet stoppen, en kan niemand hem verwarren met "geen problemen gevonden".
 
+## De vijf WCAG-regels
+
+`checkAccessibility(page)` voert axe-core uit met alleen `color-contrast`, `image-alt`, `label`, `button-name` en `document-title`. Elke fout wordt een `Finding`, zoals afgesproken in [datamodel.md](datamodel.md).
+
+- **Zeker en onzeker blijven apart.** Tekst op een kleurverloop kan axe-core niet beoordelen. Dat wordt `incomplete` en telt niet als fout.
+- **Fouten in een iframe of shadow DOM tellen mee.** Het pad toont dat met `>>>`.
+- **We bewaren weinig.** Tekst stopt na 200 tekens, het HTML-fragment na 500. Die 500 is een voorstel uit [hoofdstuk 4](analyse/04-security-en-privacy.md).
+- **Verdwijnt een element tijdens de scan, dan mislukt de scan.** Een half resultaat zou fouten verbergen.
+
+De test vergelijkt het resultaat op alle pagina's van de testsite met `expected.json`. Alleen de drie formulierfouten ontbreken, die horen bij #9.
+
 ## Foutcodes
 
 | Code         | Wanneer?                                                                                |
@@ -50,7 +61,7 @@ Het contract heeft geen aparte code voor een te grote pagina. Die valt daarom on
 - **Een nieuwe browser per scan.** Cookies of een lek van de ene site raken de volgende scan niet. Het kost wel opstarttijd per scan.
 - **De sandbox van Chromium staat aan.** Playwright zet die standaard uit, maar wij openen vreemde sites.
 - **Een geweigerde afbeelding laat de scan niet mislukken**, een geweigerde pagina wel. Een limiet die bereikt is, laat de scan altijd mislukken: een half geladen pagina zou problemen verbergen.
-- **Vast venster van 1280 × 720 en zo weinig mogelijk animatie.** Zo zien twee scans van dezelfde pagina hetzelfde.
+- **Vast venster van 1280 × 800, vaste user-agent en zo weinig mogelijk animatie.** Zo zien twee scans van dezelfde pagina hetzelfde.
 
 ## Zelf proberen
 

@@ -36,6 +36,10 @@ export type ScanResult<T> =
   /** `cause` is voor onze logs, niet voor de gebruiker. */
   | (PageInfo & { ok: false; errorCode: ScanErrorCode; cause: unknown });
 
+/** Vast, want een site kan per browserversie iets anders sturen. De naam toont eerlijk wie we zijn. */
+const USER_AGENT =
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 WebsiteComplianceScanner/1.0';
+
 /** Zo lang moet de pagina na het laden rustig blijven. Vangt redirects op die JavaScript uitvoert. */
 const SETTLE_MS = 500;
 
@@ -78,7 +82,8 @@ export async function scanPage<T>(
     const context = await browser.newContext({
       ...SAFE_CONTEXT_OPTIONS,
       // Vast, zodat twee scans van dezelfde pagina hetzelfde zien
-      viewport: { width: 1280, height: 720 },
+      viewport: { width: 1280, height: 800 },
+      userAgent: USER_AGENT,
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();

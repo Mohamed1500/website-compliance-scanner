@@ -234,6 +234,9 @@ importers:
 
   packages/engine:
     dependencies:
+      '@axe-core/playwright':
+        specifier: 4.14.1
+        version: 4.14.1(playwright-core@1.66.1)
       '@wcs/security':
         specifier: workspace:*
         version: link:../security

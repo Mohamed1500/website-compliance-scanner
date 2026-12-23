@@ -91,6 +91,17 @@ describe.concurrent('scanPage', { timeout: 30_000 }, () => {
     });
   });
 
+  test('elke scan gebruikt hetzelfde venster en dezelfde user-agent', async () => {
+    const result = await scanPage(
+      `${origin}/ok`,
+      ({ page }) => page.evaluate('[innerWidth, innerHeight, navigator.userAgent].join(" ")'),
+      { allowedTestsite: testsite },
+    );
+    expect(result).toMatchObject({
+      value: expect.stringMatching(/^1280 800 Mozilla.*WebsiteComplianceScanner\/1\.0$/),
+    });
+  });
+
   test.each(['/redirect', '/redirect-js', '/redirect-later', '/redirect-meta'])(
     '%s: scant de pagina waar de redirect eindigt',
     async (path) => {
