@@ -18,6 +18,7 @@ Een terminal volstaat. Een mooie frontend bewijst niets over de matching.
 | Baseline en algoritme | Verdelen problemen in nieuw, opgelost en nog aanwezig                   | #15, #16 |
 | Mutatieset            | 67 paren van een oude en een gewijzigde pagina, met het juiste antwoord | #17      |
 | Meting                | Vergelijkt baseline en algoritme en schrijft een rapport                | #18      |
+| Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`         | #24      |
 
 ## Wat werkt nog niet?
 
@@ -61,7 +62,7 @@ Goed voorbeeld: de pagina `webwinkel` met een extra div rond elk fout element. E
 | Baseline        | 1            | 8     | 8        |
 | Eigen algoritme | 9            | 0     | 0        |
 
-**Ontbreekt nog:** een klein commando dat de vergelijking van één paar toont. De pagina's, de vergelijking en de cijfers bestaan al.
+**Stand: klaar.** `pnpm demo` doet deze drie stappen, met uitleg in [matching.md](../matching.md#zelf-uitvoeren). Met `pnpm demo button-name--andere-volgorde` tonen we ook een paar waar ons algoritme fout gaat. Nog te doen: het commando testen op Windows, op de laptop waarmee we de demo geven.
 
 #### Niveau 2: doel
 
@@ -97,18 +98,18 @@ De reden is de volgorde. We bouwden eerst de matching en de meting, omdat dat he
 
 De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, zodat er ook tijd is om te studeren voor de examens. Trello heeft de actuele data en verdeling.
 
-| Tegen            | Wat                                                   | Wie                     |
-| ---------------- | ----------------------------------------------------- | ----------------------- |
-| 29 december      | Analyse A1 en A2                                      | Ilyas                   |
-| 29 december      | Analyse A3 en A4                                      | Mohamed                 |
-| 29 december      | Analyse A5 en A6                                      | Adam                    |
-| 2 januari        | Analyse samenvoegen en nalezen (#28)                  | Adam, iedereen leest na |
-| Voor de demo     | Niveau 1: commando voor één paar                      | Adam                    |
-| Voor de demo     | Niveau 2: scanner en toegankelijkheidsregels (#6, #7) | Ilyas                   |
-| Voor de demo     | Niveau 2: twee scans vergelijken, na #7               | Adam                    |
-| Als er tijd is   | #8 en #9, daarna #3, #10, #11 en #14                  | Mohamed                 |
-| Na de scanner    | Detectie meten (#13)                                  | Ilyas                   |
-| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)          | Adam, met het team      |
+| Tegen            | Wat                                                             | Wie                     |
+| ---------------- | --------------------------------------------------------------- | ----------------------- |
+| 29 december      | Analyse A1 en A2                                                | Ilyas                   |
+| 29 december      | Analyse A3 en A4                                                | Mohamed                 |
+| Klaar            | Analyse A5 en A6                                                | Adam                    |
+| 2 januari        | Analyse samenvoegen en nalezen (#28)                            | Adam, iedereen leest na |
+| Voor de demo     | Niveau 1: `pnpm demo` testen op Windows (het commando is klaar) | Adam                    |
+| Voor de demo     | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)           | Ilyas                   |
+| Voor de demo     | Niveau 2: twee scans vergelijken, na #7                         | Adam                    |
+| Als er tijd is   | #8 en #9, daarna #3, #10, #11 en #14                            | Mohamed                 |
+| Na de scanner    | Detectie meten (#13)                                            | Ilyas                   |
+| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                    | Adam, met het team      |
 
 De datum van het gesprek kennen we nog niet. We weten alleen dat het na de kerstvakantie is.
 
