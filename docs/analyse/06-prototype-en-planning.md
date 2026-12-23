@@ -6,19 +6,20 @@ Dit hoofdstuk legt vast wat we in januari tonen, wat daarvoor nog ontbreekt en w
 
 Het prototype moet één ding bewijzen: **we herkennen hetzelfde probleem in twee scans, ook als de HTML intussen veranderd is.** Dat is het moeilijkste deel van het project. Een formulier en een database zijn ook nodig, maar daarvan weten we dat ze te bouwen zijn.
 
-Een terminal volstaat. Een mooie frontend bewijst niets over de matching.
+Daarvoor volstaat een terminal. Hoe iemand het product gebruikt, tonen we met een klikbaar prototype in Figma. Zo hoeft de frontend nog niet gebouwd te zijn.
 
 ## Wat werkt al?
 
-| Onderdeel             | Wat kan het?                                                            | Kaart    |
-| --------------------- | ----------------------------------------------------------------------- | -------- |
-| Repo en CI            | Controleert opmaak, types en tests bij elke pull request                | #1       |
-| Finding-contract      | Eén vaste vorm voor elk gevonden probleem                               | #2       |
-| Testsite              | Zeven pagina's met 20 bewuste fouten, en instelbare securityheaders     | #4, #12  |
-| Baseline en algoritme | Verdelen problemen in nieuw, opgelost en nog aanwezig                   | #15, #16 |
-| Mutatieset            | 67 paren van een oude en een gewijzigde pagina, met het juiste antwoord | #17      |
-| Meting                | Vergelijkt baseline en algoritme en schrijft een rapport                | #18      |
-| Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`         | #24      |
+| Onderdeel             | Wat kan het?                                                             | Kaart    |
+| --------------------- | ------------------------------------------------------------------------ | -------- |
+| Repo en CI            | Controleert opmaak, types en tests bij elke pull request                 | #1       |
+| Finding-contract      | Eén vaste vorm voor elk gevonden probleem                                | #2       |
+| Testsite              | Zeven pagina's met 20 bewuste fouten, en instelbare securityheaders      | #4, #12  |
+| Baseline en algoritme | Verdelen problemen in nieuw, opgelost en nog aanwezig                    | #15, #16 |
+| Mutatieset            | 67 paren van een oude en een gewijzigde pagina, met het juiste antwoord  | #17      |
+| Meting                | Vergelijkt baseline en algoritme en schrijft een rapport                 | #18      |
+| Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`          | #24      |
+| Figma-prototype       | Eerste versie van alle schermen, klikbaar. Dit is een ontwerp, geen code | #31      |
 
 ## Wat werkt nog niet?
 
@@ -34,17 +35,41 @@ Een terminal volstaat. Een mooie frontend bewijst niets over de matching.
 
 Het gesprek heeft drie delen:
 
-| Deel             | Wat tonen we?                                                                        | Waar staat het?                                                                          |
-| ---------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| 1. Architectuur  | Uit welke delen het systeem bestaat, hoe een scan verloopt en waarom we dat zo kozen | Hoofdstuk 3, [datamodel](../datamodel.md) en de [ADR's](../adr)                          |
-| 2. Prototype     | Hetzelfde probleem herkennen in twee scans                                           | De drie niveaus hieronder                                                                |
-| 3. Wat is gedaan | Wat werkt, wie het maakte en wie het nakeek, met de eerste cijfers                   | "Wat werkt al?", [hoofdstuk 5](05-onderzoek-en-evaluatie.md), Trello en de pull requests |
+| Deel             | Wat tonen we?                                                                               | Waar staat het?                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 1. Architectuur  | Uit welke delen het systeem bestaat, hoe een scan verloopt en waarom we dat zo kozen        | Hoofdstuk 3, [datamodel](../datamodel.md) en de [ADR's](../adr)                          |
+| 2. Prototype     | Hoe de gebruiker het product gebruikt, en hoe we hetzelfde probleem herkennen in twee scans | Het Figma-prototype en de drie niveaus hieronder                                         |
+| 3. Wat is gedaan | Wat werkt, wie het maakte en wie het nakeek, met de eerste cijfers                          | "Wat werkt al?", [hoofdstuk 5](05-onderzoek-en-evaluatie.md), Trello en de pull requests |
 
 Bij de architectuur zeggen we telkens welke delen al bestaan en welke alleen ontworpen zijn. Hoofdstuk 3 is kaart A3 en moet nog geschreven worden.
 
-### Drie niveaus voor het prototype
+**Minimum voor januari:** de architectuur, het klikbare Figma-prototype en niveau 1 (`pnpm demo`).
 
-Voor het prototype werken we in drie niveaus. Elk niveau is op zich te tonen, dus een vertraging in het volgende niveau breekt de demo niet.
+### Klikbaar prototype in Figma
+
+Het prototype volgt één ontwikkelaar: een URL ingeven, de resultaten bekijken en die met de vorige scan vergelijken. De link staat op Trello-kaart #31.
+
+| Scherm          | Wat toont het?                                                      | User story     |
+| --------------- | ------------------------------------------------------------------- | -------------- |
+| 1. Start        | Een URL ingeven en vroegere scans terugvinden                       | US1, US6       |
+| 2. Scan bezig   | De stappen van een scan, en vier foutmeldingen als de scan mislukt  | US1, US2, US5  |
+| 3. Resultaten   | De tien regels, met uitleg en het element. Een tab per categorie    | US3, US4       |
+| 4. Geschiedenis | Alle scans van dezelfde pagina, en er twee kiezen om te vergelijken | US6            |
+| 5. Vergelijking | Nieuw, opgelost en nog aanwezig, met de score en het vorige element | US7, US8, US11 |
+
+![Vergelijking van twee scans in het Figma-prototype](prototype/5-vergelijking.png)
+
+De andere schermen: [start](prototype/1-start.png), [scan bezig](prototype/2-scan-bezig.png), [resultaten](prototype/3-resultaten.png) en [geschiedenis](prototype/4-geschiedenis.png).
+
+**Wat is echt en wat niet?**
+
+- De toegankelijkheidsproblemen en hun scores komen uit ons eigen algoritme. We gebruikten de pagina `webwinkel` met een extra div, en pasten daarna één alt-tekst en één kleur aan. Zo komen de drie statussen voor.
+- De securityproblemen zijn verzonnen, want de headerparser (#8) bestaat nog niet. De URL's, datums en mislukte scans zijn ook voorbeelden.
+- De kleuren voldoen aan het contrast van WCAG 1.4.3, en elke status heeft een icoon en tekst. Zo volgt het ontwerp onze eigen regels.
+
+### Drie niveaus voor de werkende code
+
+Voor de code werken we in drie niveaus. Elk niveau is op zich te tonen, dus een vertraging in het volgende niveau breekt de demo niet.
 
 #### Niveau 1: minimum
 
@@ -104,6 +129,7 @@ De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, z
 | 29 december      | Analyse A3 en A4                                                | Mohamed                 |
 | Klaar            | Analyse A5 en A6                                                | Adam                    |
 | 2 januari        | Analyse samenvoegen en nalezen (#28)                            | Adam, iedereen leest na |
+| 30 december      | Figma-prototype nakijken en aanpassen (#31)                     | Adam, met het team      |
 | Voor de demo     | Niveau 1: `pnpm demo` testen op Windows (het commando is klaar) | Adam                    |
 | Voor de demo     | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)           | Ilyas                   |
 | Voor de demo     | Niveau 2: twee scans vergelijken, na #7                         | Adam                    |
@@ -126,12 +152,12 @@ Buiten scope blijven: meerdere pagina's crawlen, extra regels, accounts, trendgr
 
 ## Risico's
 
-| Risico                                   | Wat doen we?                                                        |
-| ---------------------------------------- | ------------------------------------------------------------------- |
-| De scanner is niet op tijd klaar         | We tonen niveau 1. Dat hangt niet van de scanner af                 |
-| De demo faalt live                       | We nemen vooraf een video op                                        |
-| Kevin of Rikkert vraagt een andere scope | We passen dit hoofdstuk en Trello aan binnen 24 uur na het antwoord |
-| De cijfers lijken te mooi                | We tonen ook de afstelset en de paren waar het algoritme fout gaat  |
+| Risico                                   | Wat doen we?                                                                |
+| ---------------------------------------- | --------------------------------------------------------------------------- |
+| De scanner is niet op tijd klaar         | We tonen het Figma-prototype en niveau 1. Die hangen niet van de scanner af |
+| De demo faalt live                       | We nemen vooraf een video op                                                |
+| Kevin of Rikkert vraagt een andere scope | We passen dit hoofdstuk en Trello aan binnen 24 uur na het antwoord         |
+| De cijfers lijken te mooi                | We tonen ook de afstelset en de paren waar het algoritme fout gaat          |
 
 ## Link met de learning outcomes
 
