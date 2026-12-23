@@ -31,9 +31,21 @@ Een terminal volstaat. Een mooie frontend bewijst niets over de matching.
 
 ## Wat tonen we in januari?
 
-We werken in drie niveaus. Elk niveau is op zich te tonen, dus een vertraging in het volgende niveau breekt de demo niet.
+Het gesprek heeft drie delen:
 
-### Niveau 1: minimum
+| Deel             | Wat tonen we?                                                                        | Waar staat het?                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| 1. Architectuur  | Uit welke delen het systeem bestaat, hoe een scan verloopt en waarom we dat zo kozen | Hoofdstuk 3, [datamodel](../datamodel.md) en de [ADR's](../adr)                          |
+| 2. Prototype     | Hetzelfde probleem herkennen in twee scans                                           | De drie niveaus hieronder                                                                |
+| 3. Wat is gedaan | Wat werkt, wie het maakte en wie het nakeek, met de eerste cijfers                   | "Wat werkt al?", [hoofdstuk 5](05-onderzoek-en-evaluatie.md), Trello en de pull requests |
+
+Bij de architectuur zeggen we telkens welke delen al bestaan en welke alleen ontworpen zijn. Hoofdstuk 3 is kaart A3 en moet nog geschreven worden.
+
+### Drie niveaus voor het prototype
+
+Voor het prototype werken we in drie niveaus. Elk niveau is op zich te tonen, dus een vertraging in het volgende niveau breekt de demo niet.
+
+#### Niveau 1: minimum
 
 De vergelijking op de mutatieset, in de terminal.
 
@@ -51,7 +63,7 @@ Goed voorbeeld: de pagina `webwinkel` met een extra div rond elk fout element. E
 
 **Ontbreekt nog:** een klein commando dat de vergelijking van één paar toont. De pagina's, de vergelijking en de cijfers bestaan al.
 
-### Niveau 2: doel
+#### Niveau 2: doel
 
 Een echte scan van onze eigen testsite, van begin tot eind.
 
@@ -67,7 +79,7 @@ Een echte scan van onze eigen testsite, van begin tot eind.
 
 De headerparser (#8) en de formuliercheck (#9) maken dit niveau vollediger: dan tonen we ook securityproblemen. Ze houden de demo niet tegen.
 
-### Niveau 3: als er tijd over is
+#### Niveau 3: als er tijd over is
 
 - SSRF-beveiliging (#3), met een geblokkeerde URL in de demo.
 - Database en API (#10, #11).
@@ -82,6 +94,8 @@ In V4 staat voor januari een volledige MVP: tien controles, SSRF-beveiliging, op
 De reden is de volgorde. We bouwden eerst de matching en de meting, omdat dat het moeilijkste deel is. Daarnaast vraagt deze fase een analyse, en die krijgt nu voorrang op code. We schrappen niets uit V4: wat in januari niet af is, komt aan het begin van semester 2. Dat zeggen we zelf in het gesprek.
 
 ## Planning
+
+De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, zodat er ook tijd is om te studeren voor de examens. Trello heeft de actuele data en verdeling.
 
 | Tegen            | Wat                                                   | Wie                     |
 | ---------------- | ----------------------------------------------------- | ----------------------- |
