@@ -167,7 +167,8 @@ function readInPage({
     }
     return {
       tag: element.localName,
-      id: element.id || null,
+      // Niet `element.id`: in een formulier met een veld `name="id"` is dat het veld zelf
+      id: element.getAttribute('id') || null,
       classes: [...new Set(element.classList)].sort(),
       attributes,
       text: (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, maxText),

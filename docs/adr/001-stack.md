@@ -2,7 +2,7 @@
 
 - **Datum:** 22 december 2026
 - **Voorstel van:** Mohamed
-- **Status:** voorstel, nog te bevestigen in de review van de eerste pull request
+- **Status:** aanvaard door het team op 22 december 2026
 
 ## Context
 

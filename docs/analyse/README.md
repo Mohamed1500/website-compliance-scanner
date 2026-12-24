@@ -1,6 +1,6 @@
 # Analyse van de Website Compliance Scanner
 
-Final Work van Adam Jaidi, Ilyas Fariss en Mohamed Machmache (Erasmushogeschool Brussel, Toegepaste Informatica). Stand: 23 december 2026.
+Final Work van Adam Jaidi, Ilyas Fariss en Mohamed Machmache (Erasmushogeschool Brussel, Toegepaste Informatica). Stand: 24 december 2026.
 
 Dit is het startpunt van onze analyse. Hier staat de korte versie, de hoofdstukken geven de uitleg. De basis is ons projectvoorstel V4.
 
@@ -38,19 +38,21 @@ Meer detail:
 - [Datamodel](../datamodel.md): de tabellen voor scans, findings en vergelijkingen
 - [Matching](../matching.md) en [resultaten](../results/matching.md): hoe het algoritme werkt en alle cijfers
 - [Mutatieset](../mutatieset.md): hoe we de 67 paren maken
+- [Scanner](../scanner.md) en [SSRF-beveiliging](../ssrf.md): hoe we een vreemde pagina veilig openen
 - Ontwerpkeuzes: [tech stack](../adr/001-stack.md), [finding-contract](../adr/002-finding-contract.md) en [matching](../adr/003-matching.md)
 
 ## Wat bestaat al?
 
-| Deel                                     | Stand                                         |
-| ---------------------------------------- | --------------------------------------------- |
-| Finding-contract, testsite en mutatieset | Klaar                                         |
-| Baseline, eigen algoritme en meting      | Klaar, te tonen met `pnpm demo`               |
-| Klikbaar prototype in Figma              | Eerste versie. Dit is een ontwerp, geen code  |
-| SSRF-beveiliging                         | Klaar                                         |
-| Scanner met vijf WCAG-regels             | Klaar, te proberen met `pnpm scan`            |
-| Headerparser en formuliercheck           | Ontworpen, nog niet gebouwd                   |
-| Database, API en webapp                  | Ontworpen. Vandaag is er alleen een startpunt |
+| Deel                                     | Stand                                                                                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Finding-contract, testsite en mutatieset | Klaar                                                                                                                  |
+| Baseline, eigen algoritme en meting      | Klaar, te tonen met `pnpm demo`                                                                                        |
+| Klikbaar prototype in Figma              | Eerste versie. Dit is een ontwerp, geen code                                                                           |
+| SSRF-beveiliging                         | Klaar                                                                                                                  |
+| Scanner met vijf WCAG-regels             | Klaar, te proberen met `pnpm scan`                                                                                     |
+| Twee echte scans vergelijken             | Gebouwd (#30), wacht op review in [pull request 19](https://github.com/Mohamed1500/website-compliance-scanner/pull/19) |
+| Headerparser en formuliercheck           | Ontworpen, nog niet gebouwd                                                                                            |
+| Database, API en webapp                  | Ontworpen. Vandaag is er alleen een startpunt                                                                          |
 
 De scanner vindt dus toegankelijkheidsfouten, maar bewaart nog geen scans en toont ze nog niet in de webapp.
 

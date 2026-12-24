@@ -53,4 +53,11 @@ test('pathSimilarity', () => {
     3.5 / 4,
   );
   expect(pathSimilarity('html > body > p', 'table > tr')).toBe(0);
+  // Een iframe op een andere plaats kost een halve stap, net als elk ander element
+  expect(
+    pathSimilarity(
+      'html > body > iframe:nth-child(1) >>> html > body > button',
+      'html > body > iframe:nth-child(2) >>> html > body > button',
+    ),
+  ).toBe(5.5 / 6);
 });

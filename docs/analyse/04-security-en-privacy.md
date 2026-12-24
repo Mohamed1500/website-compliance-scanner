@@ -1,6 +1,6 @@
 # 4. Security, privacy en ethiek
 
-Onze tool opent URL's die een gebruiker kiest, en bewaart wat ze daar vindt. Dit hoofdstuk toont wat daarbij kan misgaan en wat we eraan doen. Stand: 23 december 2026.
+Onze tool opent URL's die een gebruiker kiest, en bewaart wat ze daar vindt. Dit hoofdstuk toont wat daarbij kan misgaan en wat we eraan doen. Stand: 24 december 2026.
 
 ## Waar zit het gevaar?
 
@@ -65,7 +65,7 @@ We volgen twee principes uit artikel 5 van de AVG [2]:
 **Nog te beslissen met het team:**
 
 1. **Een bewaartermijn.** Voorstel: scans ouder dan 90 dagen verwijderen zodra de tool online staat.
-2. **Een maximumlengte voor het HTML-fragment.** Ons contract heeft wel een limiet voor tekst, maar nog niet voor `htmlSnippet`. Voorstel: 500 tekens.
+2. **Een maximumlengte voor het HTML-fragment.** Voorstel: 500 tekens. De scanner gebruikt die grens al, het team moet ze nog bevestigen. In het fragment staan URL's nog volledig, dus ook met het deel na het `?`.
 
 ## Ethiek
 
@@ -84,7 +84,7 @@ We volgen twee principes uit artikel 5 van de AVG [2]:
 
 ## Link met de learning outcomes
 
-- **#bedreigingen proactief inschatten:** dreigingen gezocht vóór de scanner bestaat, en de belangrijkste getest met echte aanvallen.
+- **#bedreigingen proactief inschatten:** dreigingen gezocht voor de scanner klaar was, en de belangrijkste getest met echte aanvallen.
 - **#GDPR & privacy:** per gegeven bekeken of het nodig is en wat erin kan staan.
 - **#impact van ICT-oplossingen:** ook gekeken naar vals vertrouwen, misbruik en de site die we scannen.
 
