@@ -1,6 +1,9 @@
 node_modules/
 dist/
 coverage/
+
+# Bewaarde scans van pnpm scan
+/scans/
 *.log
 
 # Geheimen: nooit committen

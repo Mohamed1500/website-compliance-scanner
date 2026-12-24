@@ -20,6 +20,9 @@ const PAGES: Record<string, string> = {
     <button class="icoon" type="button"><i></i></button>
   </main>`),
   '/data-uri': html(`<img src="data:image/gif;base64,${'A'.repeat(5000)}">`),
+  '/form-met-id-veld': html(
+    '<form id="bestelling" style="color:#ccc">Bestel hier<input name="id" aria-label="Nummer"></form>',
+  ),
   '/verloop': html(
     '<p style="color:#777;background:linear-gradient(#fff,#000)">Tekst op een verloop</p>',
   ),
@@ -154,6 +157,11 @@ describe.concurrent('checkAccessibility', { timeout: 30_000 }, () => {
     const [finding] = await findingsOf('/data-uri');
     expect(finding?.element?.signature.attributes.src).toHaveLength(200);
     expect(finding?.element?.htmlSnippet.length).toBeLessThanOrEqual(500);
+  });
+
+  test('een veld met de naam id verstoort de id van het formulier niet', async () => {
+    const [finding] = await findingsOf('/form-met-id-veld');
+    expect(finding?.element?.signature).toMatchObject({ tag: 'form', id: 'bestelling' });
   });
 
   test('wat axe niet zeker weet, is geen overtreding', async () => {

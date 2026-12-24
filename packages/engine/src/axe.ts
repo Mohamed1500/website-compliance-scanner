@@ -172,7 +172,7 @@ function readInPage({
     }
     return {
       tag: element.localName,
-      // Niet `element.id`: in een formulier met `<input name="id">` geeft dat het invoerveld
+      // Niet `element.id`: in een formulier met een veld `name="id"` is dat het veld zelf
       id: element.getAttribute('id') || null,
       classes: [...new Set(element.classList)].sort(),
       attributes,

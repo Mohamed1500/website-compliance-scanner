@@ -11,19 +11,19 @@ Dit hoofdstuk legt vast wat de scanner moet kunnen (user stories) en hoe goed hi
 
 ## Overzicht
 
-| Nr.  | User story                                    | Prioriteit | Trello-kaart       |
-| ---- | --------------------------------------------- | ---------- | ------------------ |
-| US1  | Een pagina scannen                            | Must       | #6, #11, #14       |
-| US2  | Interne adressen blokkeren                    | Must       | #3                 |
-| US3  | Toegankelijkheidsproblemen zien               | Must       | #7, #14            |
-| US4  | Securityproblemen zien                        | Must       | #8, #9, #14        |
-| US5  | Begrijpen waarom een scan mislukt             | Must       | #6, #11, #14       |
-| US6  | Vroegere scans terugvinden                    | Must       | #10, #11           |
-| US7  | Twee scans vergelijken                        | Must       | #11, #14, #15, #16 |
-| US8  | Hetzelfde probleem herkennen na een wijziging | Must       | #16, #17, #18      |
-| US9  | Weten hoe juist de detectie is                | Should     | #4, #12, #13       |
-| US10 | Geen valse verschillen op echte pagina's      | Should     | #19                |
-| US11 | Zien hoe zeker een koppeling is               | Could      | #14, #16           |
+| Nr.  | User story                                    | Prioriteit | Trello-kaart            |
+| ---- | --------------------------------------------- | ---------- | ----------------------- |
+| US1  | Een pagina scannen                            | Must       | #6, #11, #14            |
+| US2  | Interne adressen blokkeren                    | Must       | #3                      |
+| US3  | Toegankelijkheidsproblemen zien               | Must       | #7, #14                 |
+| US4  | Securityproblemen zien                        | Must       | #8, #9, #14             |
+| US5  | Begrijpen waarom een scan mislukt             | Must       | #6, #11, #14            |
+| US6  | Vroegere scans terugvinden                    | Must       | #10, #11                |
+| US7  | Twee scans vergelijken                        | Must       | #11, #14, #15, #16, #30 |
+| US8  | Hetzelfde probleem herkennen na een wijziging | Must       | #16, #17, #18           |
+| US9  | Weten hoe juist de detectie is                | Should     | #4, #12, #13            |
+| US10 | Geen valse verschillen op echte pagina's      | Should     | #19                     |
+| US11 | Zien hoe zeker een koppeling is               | Could      | #14, #16                |
 
 ## User stories
 
@@ -165,7 +165,7 @@ Dit is de kern van ons project. De meting staat in [results/matching.md](../resu
 | Nr. | Eis              | Hoe meten we dat?                                                                                                                          | Kaart       |
 | --- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
 | K1  | Scantijd         | Een pagina laden stopt na 20 seconden, een volledige scan na 60 seconden                                                                   | #3, #6      |
-| K2  | Veilige server   | Een vaste reeks van minstens 15 kwaadaardige URL's wordt volledig geblokkeerd. De test draait in de CI                                     | #3          |
+| K2  | Veilige server   | Een vaste reeks van minstens 15 kwaadaardige URL's wordt volledig geblokkeerd. De test draait in de CI, nu met 41 URL's                    | #3          |
 | K3  | Veilige weergave | HTML van een gescande site verschijnt altijd als tekst en wordt nooit uitgevoerd                                                           | #14         |
 | K4  | Betrouwbaarheid  | Matching: hogere F1-score en minder valse meldingen dan de baseline. Detectie: precision en recall gekend voor elke controle               | #13, #18    |
 | K5  | Privacy          | Er zijn geen accounts. Een URL met een gebruikersnaam of wachtwoord wordt geweigerd. Van een element bewaren we hoogstens 200 tekens tekst | #2, #3, #10 |

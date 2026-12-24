@@ -63,8 +63,9 @@ export interface PathStep {
   tag: string;
 }
 
+/** Ook ` >>> ` scheidt twee stappen: daar begint een iframe of shadow DOM. */
 export function preparePath(path: string): PathStep[] {
-  return path.split(' > ').map((step) => ({ step, tag: step.split(':')[0] ?? step }));
+  return path.split(/ >(?:>>)? /).map((step) => ({ step, tag: step.split(':')[0] ?? step }));
 }
 
 /**

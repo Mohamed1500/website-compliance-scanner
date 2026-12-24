@@ -129,7 +129,7 @@ Voor de meting zelf:
 | `afstellen`                                    | Zoekt de beste gewichten en drempel op de afstelset                                  |
 | `eval:matching`                                | Meet beide versies en schrijft `docs/results/matching.md`                            |
 
-Alleen het eerste commando heeft een browser nodig. Installeer die één keer met `pnpm --filter @wcs/evaluation exec playwright install chromium`. De scan is een tijdelijke, eenvoudige versie tot de echte scanner klaar is.
+Alleen het eerste commando heeft een browser nodig. Installeer die één keer met `pnpm --filter @wcs/evaluation exec playwright install chromium`. De scan gebruikt onze eigen scanner voor de WCAG-regels, en een eenvoudige formuliercheck tot #9 klaar is.
 
 ## Beperking van beide versies
 

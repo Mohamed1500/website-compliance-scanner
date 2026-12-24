@@ -79,11 +79,13 @@ Het contract heeft geen aparte code voor een te grote pagina. Die valt daarom on
 
 Installeer één keer de browser: `pnpm --filter @wcs/engine exec playwright install chromium`. Of zet `CHROMIUM_PATH` op het pad van een Chrome die je al hebt.
 
-Zet daarna `SSRF_ALLOW_TESTSITE=127.0.0.1:4000` in `.env`, start `pnpm dev` en voer in een tweede terminal uit:
+Zet daarna `SSRF_ALLOW_TESTSITE=127.0.0.1:4000` in `.env`, start `pnpm --filter @wcs/testsite dev` en voer in een tweede terminal uit:
 
 ```
 pnpm scan http://127.0.0.1:4000/pages/label.html
 ```
+
+De scan komt in de map `scans`. Twee scans vergelijken staat in [scans-vergelijken.md](scans-vergelijken.md).
 
 Gebruik `127.0.0.1` en niet `localhost`: de uitzondering geldt alleen voor precies dat adres.
 
@@ -92,5 +94,6 @@ Gebruik `127.0.0.1` en niet `localhost`: de uitzondering geldt alleen voor preci
 - Verstuurt JavaScript de gegevens, dan ziet de formuliercheck dat niet.
 - Met `upgrade-insecure-requests` in de CSP maakt de browser zelf `https://` van het adres. Wij melden het formulier dan toch.
 - Inhoud die later dan 500 ms na het laden verschijnt, kan ontbreken.
+- Een iframe met het attribuut `sandbox`, of een `lazy` iframe onderaan de pagina, kan ontbreken in het resultaat.
 - De scanner klikt nergens op. Een cookiemelding blijft dus staan en telt mee.
 - In een Docker-container kan de sandbox extra rechten nodig hebben. Dat hebben we nog niet getest.

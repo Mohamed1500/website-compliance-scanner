@@ -204,6 +204,21 @@ importers:
         specifier: 5.12.10
         version: 5.12.10
 
+  apps/cli:
+    dependencies:
+      '@wcs/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
+      '@wcs/matching':
+        specifier: workspace:*
+        version: link:../../packages/matching
+      '@wcs/security':
+        specifier: workspace:*
+        version: link:../../packages/security
+      '@wcs/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+
   apps/testsite:
     dependencies:
       fastify:
@@ -252,9 +267,9 @@ importers:
 
   packages/evaluation:
     dependencies:
-      '@axe-core/playwright':
-        specifier: 4.14.1
-        version: 4.14.1(playwright-core@1.66.1)
+      '@wcs/engine':
+        specifier: workspace:*
+        version: link:../engine
       '@wcs/matching':
         specifier: workspace:*
         version: link:../matching

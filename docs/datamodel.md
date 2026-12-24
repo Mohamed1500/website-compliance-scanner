@@ -118,7 +118,9 @@ Voor Ilyas en Mohamed.
 - `selector` komt uit `node.target` van axe-core, `domPath` uit `node.ancestry` (optie `ancestry: true`). Delen in een iframe of shadow DOM verbind je met `>>>`, met een spatie ervoor en erna.
 - `classes` sorteer en ontdubbel je.
 - Van URL's in attributen laat je query en fragment weg.
+- `id` lees je met `getAttribute('id')`, niet met `element.id`. Bevat een formulier een veld met `name="id"`, dan geeft `element.id` dat veld. Hetzelfde geldt voor `form.action`.
 - `text` is `textContent`, met witruimte samengevoegd en afgekapt op 200 tekens.
+- `htmlSnippet` kapt de scanner af op 500 tekens. Het team moet die grens nog bevestigen ([hoofdstuk 4](analyse/04-security-en-privacy.md)).
 
 **axe-core instellen**
 
