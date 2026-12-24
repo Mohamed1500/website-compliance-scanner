@@ -2,5 +2,14 @@
   "name": "@wcs/engine",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts"
+  "exports": "./src/index.ts",
+  "scripts": {
+    "scan": "node --env-file-if-exists=../../.env src/scan-cli.ts"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@wcs/security": "workspace:*",
+    "@wcs/shared": "workspace:*",
+    "playwright": "1.66.1"
+  }
 }

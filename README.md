@@ -9,6 +9,7 @@ De app scant één URL op vijf toegankelijkheidsregels en vijf securitychecks, b
 - [Node.js 24](https://nodejs.org/en/download)
 - pnpm: `npm install -g pnpm`
 - Docker Desktop, en die moet draaien
+- Chromium voor de scanner, na `pnpm install`: `pnpm --filter @wcs/engine exec playwright install chromium`
 
 ## Lokaal starten
 

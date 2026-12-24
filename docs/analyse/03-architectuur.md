@@ -133,14 +133,15 @@ Een URL (`targets`) heeft scans, een scan heeft findings, en een vergelijking ko
 
 ## Wat bestaat al?
 
-| Deel                                    | Stand op 23 december 2026                                 | Kaart         |
-| --------------------------------------- | --------------------------------------------------------- | ------------- |
-| Finding-contract, matching en meting    | Klaar                                                     | #2, #15 – #18 |
-| Testsite                                | Klaar                                                     | #4, #12       |
-| SSRF-controle en proxy                  | Gebouwd en getest, wacht op review                        | #3            |
-| Scanner, axe-core en security-controles | Ontworpen                                                 | #6 – #9       |
-| Database en API                         | Datamodel en routes ontworpen, de API heeft enkel /health | #10, #11      |
-| Webapp                                  | Startpagina die toont of de API bereikbaar is             | #14           |
+| Deel                                 | Stand op 23 december 2026                                 | Kaart         |
+| ------------------------------------ | --------------------------------------------------------- | ------------- |
+| Finding-contract, matching en meting | Klaar                                                     | #2, #15 – #18 |
+| Testsite                             | Klaar                                                     | #4, #12       |
+| SSRF-controle en proxy               | Klaar                                                     | #3            |
+| Scanner en axe-core                  | Klaar, zie [scanner.md](../scanner.md)                    | #6, #7        |
+| Headerparser en formuliercheck       | Ontworpen                                                 | #8, #9        |
+| Database en API                      | Datamodel en routes ontworpen, de API heeft enkel /health | #10, #11      |
+| Webapp                               | Startpagina die toont of de API bereikbaar is             | #14           |
 
 Voor het prototype van januari bewaren we scans in JSON-bestanden (#30). De database volgt later. Dat kan omdat de matching alleen findings krijgt en niet weet waar die vandaan komen.
 

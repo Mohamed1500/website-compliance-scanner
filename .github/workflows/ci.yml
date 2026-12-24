@@ -29,4 +29,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+        env:
+          # De scanner-tests hebben een browser nodig. Chrome staat al op deze runner.
+          CHROMIUM_PATH: /usr/bin/google-chrome
       - run: pnpm build

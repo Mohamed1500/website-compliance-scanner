@@ -19,17 +19,17 @@ Daarvoor volstaat een terminal. Hoe iemand het product gebruikt, tonen we met ee
 | Mutatieset            | 67 paren van een oude en een gewijzigde pagina, met het juiste antwoord  | #17      |
 | Meting                | Vergelijkt baseline en algoritme en schrijft een rapport                 | #18      |
 | Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`          | #24      |
+| SSRF-beveiliging      | Weigert interne adressen, vóór en tijdens de scan                        | #3       |
+| Scanner               | Opent een URL en zoekt fouten met vijf WCAG-regels: `pnpm scan`          | #6, #7   |
 | Figma-prototype       | Eerste versie van alle schermen, klikbaar. Dit is een ontwerp, geen code | #31      |
 
 ## Wat werkt nog niet?
 
-| Onderdeel                             | Stand                                                             | Kaart    |
-| ------------------------------------- | ----------------------------------------------------------------- | -------- |
-| Scanner voor een willekeurige URL     | Niet gestart. Er is alleen een tijdelijke scan voor de mutatieset | #6, #7   |
-| Header- en formuliercheck             | Niet gestart                                                      | #8, #9   |
-| SSRF-beveiliging                      | Gebouwd en getest, wacht op review                                | #3       |
-| Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health`  | #10, #11 |
-| Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is    | #14      |
+| Onderdeel                             | Stand                                                            | Kaart    |
+| ------------------------------------- | ---------------------------------------------------------------- | -------- |
+| Header- en formuliercheck             | Niet gestart                                                     | #8, #9   |
+| Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health` | #10, #11 |
+| Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is   | #14      |
 
 ## Wat tonen we in januari?
 
@@ -98,20 +98,19 @@ Een echte scan van onze eigen testsite, van begin tot eind.
 3. Scan opnieuw.
 4. Toon wat nieuw, opgelost en nog aanwezig is.
 
-**Ontbreekt nog:**
+De scanner (#6) en de vijf toegankelijkheidsregels (#7) zijn klaar.
 
-- de scanner (#6) en de vijf toegankelijkheidsregels (#7);
-- een commando dat twee scans bewaart en vergelijkt. Een JSON-bestand volstaat zolang er geen database is.
+**Ontbreekt nog:** een commando dat twee scans bewaart en vergelijkt (#30). Een JSON-bestand volstaat zolang er geen database is.
 
 De headerparser (#8) en de formuliercheck (#9) maken dit niveau vollediger: dan tonen we ook securityproblemen. Ze houden de demo niet tegen.
 
 #### Niveau 3: als er tijd over is
 
-- SSRF-beveiliging (#3), met een geblokkeerde URL in de demo.
+- Een geblokkeerde URL in de demo. De SSRF-beveiliging (#3) is klaar.
 - Database en API (#10, #11).
 - Eén eenvoudige pagina met de vergelijkingstabel (#14).
 
-**Vaste grens:** zolang #3 niet af is, scannen we alleen onze eigen testsite. We geven tijdens de demo geen vreemde URL in.
+**Vaste grens:** tijdens de demo scannen we alleen onze eigen testsite.
 
 ## Verschil met ons projectvoorstel
 
@@ -131,9 +130,11 @@ De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, z
 | 2 januari        | Analyse samenvoegen en nalezen (#28)                            | Ilyas, iedereen leest na |
 | 30 december      | Figma-prototype nakijken en aanpassen (#31)                     | Adam, met het team       |
 | Voor de demo     | Niveau 1: `pnpm demo` testen op Windows (het commando is klaar) | Adam                     |
-| Voor de demo     | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)           | Ilyas                    |
+| Klaar            | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)           | Ilyas                    |
 | Voor de demo     | Niveau 2: twee scans vergelijken, na #7                         | Adam                     |
-| Als er tijd is   | #3 mergen, #8 en #9, daarna #10, #11 en #14                     | Mohamed                  |
+| Klaar            | SSRF-beveiliging (#3)                                           | Mohamed                  |
+| 2 januari        | Formuliercheck (#9)                                             | Ilyas                    |
+| Als er tijd is   | #8, daarna #10, #11 en #14                                      | Mohamed                  |
 | Na de scanner    | Detectie meten (#13)                                            | Ilyas                    |
 | Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                    | Adam, met het team       |
 
