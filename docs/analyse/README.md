@@ -47,11 +47,12 @@ Meer detail:
 | Finding-contract, testsite en mutatieset | Klaar                                         |
 | Baseline, eigen algoritme en meting      | Klaar, te tonen met `pnpm demo`               |
 | Klikbaar prototype in Figma              | Eerste versie. Dit is een ontwerp, geen code  |
-| SSRF-beveiliging                         | Gebouwd en getest, wacht op review            |
-| Scanner, headerparser en formuliercheck  | Ontworpen, nog niet gebouwd                   |
+| SSRF-beveiliging                         | Klaar                                         |
+| Scanner met vijf WCAG-regels             | Klaar, te proberen met `pnpm scan`            |
+| Headerparser en formuliercheck           | Ontworpen, nog niet gebouwd                   |
 | Database, API en webapp                  | Ontworpen. Vandaag is er alleen een startpunt |
 
-De tool kan dus nog geen willekeurige website scannen.
+De scanner vindt dus toegankelijkheidsfouten, maar bewaart nog geen scans en toont ze nog niet in de webapp.
 
 ## Waar wijken we af van V4?
 

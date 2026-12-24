@@ -18,11 +18,11 @@ Kans en impact zijn onze eigen inschatting voor een scanner die online staat, zo
 
 | Nr. | Dreiging                                                                     | Kans   | Impact | Maatregel                                                                                                     | Stand                                     |
 | --- | ---------------------------------------------------------------------------- | ------ | ------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| D1  | **SSRF:** iemand laat onze server een intern adres openen                    | Hoog   | Hoog   | IP-controle vóór de scan en een proxy die elke verbinding controleert                                         | Gebouwd, wacht op review (#3)             |
+| D1  | **SSRF:** iemand laat onze server een intern adres openen                    | Hoog   | Hoog   | IP-controle vóór de scan en een proxy die elke verbinding controleert                                         | Klaar (#3)                                |
 | D2  | **XSS:** HTML van een gescande site wordt uitgevoerd in onze webapp          | Middel | Hoog   | HTML-fragmenten altijd als tekst tonen, nooit via `dangerouslySetInnerHTML`                                   | Afgesproken (#14)                         |
 | D3  | **Overbelasting van onze server** door veel of zware scans                   | Hoog   | Middel | 20 s om te laden, 60 s en 50 MB per scan, één scan tegelijk per URL, rate limit per IP                        | Limieten gebouwd (#3), rest gepland (#11) |
 | D4  | **Misbruik tegen een ander:** onze scanner stuurt veel verkeer naar een site | Middel | Middel | Dezelfde rate limit, en we openen per scan één pagina zonder links te volgen                                  | Gepland (#11)                             |
-| D5  | **Aanval op de browser:** een pagina misbruikt een lek in Chromium           | Laag   | Hoog   | Playwright up-to-date houden, nieuwe browser per scan, sandbox van Chromium aanzetten                         | Voorstel voor #6                          |
+| D5  | **Aanval op de browser:** een pagina misbruikt een lek in Chromium           | Laag   | Hoog   | Playwright up-to-date houden, nieuwe browser per scan, sandbox van Chromium aanzetten                         | Gebouwd (#6)                              |
 | D6  | **Geheimen in de publieke repo**                                             | Middel | Hoog   | `.env` staat in `.gitignore`, `.env.example` heeft lege waarden, secret scanning en push protection op GitHub | In gebruik (#1)                           |
 
 ### SSRF in detail

@@ -76,7 +76,7 @@ De methode van Axe Developer Hub is bijna onze **baseline**: twee problemen hore
 2. We herkennen een probleem aan meerdere kenmerken samen, zodat het ook na een wijziging in de HTML herkend wordt.
 3. We meten hoe betrouwbaar dat is en maken de methode, de testset en de fouten openbaar.
 
-Punt 1 is het doel van de MVP: de matching werkt al, de scanner nog niet. De stand staat in [hoofdstuk 6](06-prototype-en-planning.md).
+Punt 1 is het doel van de MVP: de matching en de vijf toegankelijkheidsregels werken al, de securitychecks en de webapp nog niet. De stand staat in [hoofdstuk 6](06-prototype-en-planning.md).
 
 Vooral het derde punt onderscheidt ons: bij de tools hierboven vonden we geen cijfers over hoe vaak de vergelijking fout gaat. Bij ons daalt het aandeel vals nieuwe problemen op onze testset van 29,4% met de baseline naar 1,7%. [Hoofdstuk 5](05-onderzoek-en-evaluatie.md) legt uit hoe we dat maten en waarom het geen belofte is voor echte sites.
 
