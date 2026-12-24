@@ -6,7 +6,7 @@ import { basename, join } from 'node:path';
 import type { IdentifiedFinding, Outcome } from '@wcs/shared';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { compareScans } from './compare.ts';
-import { formatComparison } from './print.ts';
+import { formatComparison, formatFinding } from './print.ts';
 import { scanUrl } from './scan.ts';
 import { lastTwoScans, loadScan, type SavedScan, saveScan } from './store.ts';
 
@@ -141,6 +141,17 @@ describe('scannen, pagina wijzigen, opnieuw scannen', () => {
     if (!result.ok) throw result.cause;
     saveScan(result.value.scan, dir);
   }
+
+  test('een onveilig formulier zit in de bewaarde scan', { timeout: 30_000 }, async () => {
+    html = '<title>Contact</title><form action="http://example.com/login"></form>';
+    const result = await scanUrl(`http://${testsite}/`, { allowedTestsite: testsite });
+    html = page;
+    if (!result.ok) throw result.cause;
+    const { rules, findings } = result.value.scan;
+    expect(rules).toContain('form-http-action');
+    expect(findings).toMatchObject([{ ruleId: 'form-http-action' }]);
+    expect(findings.map(formatFinding).join()).toContain('Naar:  http://example.com/login');
+  });
 
   test('toont wat nieuw, opgelost en nog aanwezig is', { timeout: 30_000 }, async () => {
     await scanAndSave();

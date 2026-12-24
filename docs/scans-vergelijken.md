@@ -69,6 +69,6 @@ De matching weet niet waar de fouten vandaan komen. Komt er later een database (
 
 - **Een mislukte scan bewaren we niet.** Anders lijken alle problemen opgelost.
 - **Alleen scans van dezelfde URL.** We vergelijken de URL na `normalizeUrl`, zodat een `/` op het einde geen verschil maakt.
-- **Alleen regels die beide scans controleerden.** Komen de headers (#8) en formulieren (#9) erbij, dan lijken die problemen anders allemaal nieuw. De overgeslagen regels staan bij "Let op".
+- **Alleen regels die beide scans controleerden.** Komen de headers (#8) erbij, dan lijken die problemen anders allemaal nieuw. De overgeslagen regels staan bij "Let op".
 - **"Niet meer zeker" staat apart.** Was iets een fout en kan axe-core het nu niet beoordelen, dan is het niet opgelost maar zelf na te kijken. De baseline kent dat onderscheid niet. In de tabel onderaan telt het bij opgelost, zodat beide rijen hetzelfde tellen.
 - **De map `scans` staat niet op GitHub.** Er zit tekst van gescande sites in. Je mag de map altijd leegmaken.

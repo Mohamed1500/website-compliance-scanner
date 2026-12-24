@@ -52,10 +52,11 @@ Meer detail:
 | SSRF-beveiliging                         | Klaar                                         |
 | Scanner met vijf WCAG-regels             | Klaar, te proberen met `pnpm scan`            |
 | Twee echte scans vergelijken             | Klaar, te tonen met `pnpm compare`            |
-| Headerparser en formuliercheck           | Ontworpen, nog niet gebouwd                   |
+| Formuliercheck                           | Klaar, zit ook in `pnpm scan`                 |
+| Headerparser                             | Ontworpen, nog niet gebouwd                   |
 | Database, API en webapp                  | Ontworpen. Vandaag is er alleen een startpunt |
 
-De scanner vindt dus toegankelijkheidsfouten, bewaart ze in een bestand en vergelijkt twee scans. In de webapp zie je dat nog niet.
+De scanner vindt dus toegankelijkheidsfouten en onveilige formulieren, bewaart ze in een bestand en vergelijkt twee scans. In de webapp zie je dat nog niet.
 
 ## Waar wijken we af van V4?
 

@@ -68,9 +68,9 @@ async function scan(input: string): Promise<void> {
     for (const [i, finding] of incomplete.entries()) console.log(formatFinding(finding, i));
   }
   console.log(
-    '\nGecontroleerd: 5 WCAG-regels. Dat bewijst niet dat de pagina volledig toegankelijk is.',
+    '\nGecontroleerd: 5 WCAG-regels en de formulieren. Dat bewijst niet dat de pagina volledig toegankelijk is.',
   );
-  console.log('De securitycontroles komen in #8 en #9.');
+  console.log('De controle van de securityheaders komt in #8.');
   console.log(`\nBewaard in ${relative(process.cwd(), saveScan(scan))}`);
   console.log('Vergelijk met de vorige scan van deze pagina: pnpm compare');
 }

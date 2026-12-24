@@ -15,7 +15,7 @@ export interface SavedScan {
   finalUrl: string;
   createdAt: string;
   axeVersion: string;
-  /** Welke regels deze scan controleerde. Later komen #8 en #9 erbij. */
+  /** Welke regels deze scan controleerde. Later komt #8 erbij. */
   rules: RuleId[];
   findings: IdentifiedFinding[];
 }

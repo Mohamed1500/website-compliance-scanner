@@ -35,7 +35,7 @@ We meten twee dingen apart: vindt de scanner de juiste problemen (detectie), en 
 
 Zeven pagina's met samen 20 bewuste fouten, en ook juiste elementen om valse meldingen te vinden. De securityheaders zijn per URL in te stellen. In een controle met axe-core en een eenvoudige formuliercheck waren de gevonden fouten precies de verwachte. Dat zegt dat de testpagina's kloppen.
 
-Sinds 24 december bestaat ook onze eigen scanner. Een automatische test vergelijkt hem bij elke pull request met `expected.json`: hij vindt alle 17 toegankelijkheidsfouten en meldt niets extra. De drie formulierfouten volgen met #9.
+Sinds 24 december bestaat ook onze eigen scanner. Een automatische test vergelijkt hem bij elke pull request met `expected.json`: hij vindt alle 17 toegankelijkheidsfouten en de drie formulierfouten, en meldt niets extra.
 
 ### Mutatieset
 
@@ -79,7 +79,7 @@ De laatste twee zijn voor de gebruiker het belangrijkst: dat zijn de fouten die 
 
 ### Detectie
 
-Per regel tellen we op de testsite wat de scanner juist vindt, ten onrechte meldt en mist. Daaruit volgen precision en recall per regel, voor alle tien de controles. Bij elke fout schrijven we één zin uitleg. Dit is kaart #13. Voor de vijf toegankelijkheidsregels kan dat nu al, voor de securitycontroles pas na #8 en #9.
+Per regel tellen we op de testsite wat de scanner juist vindt, ten onrechte meldt en mist. Daaruit volgen precision en recall per regel, voor alle tien de controles. Bij elke fout schrijven we één zin uitleg. Dit is kaart #13. Voor de vijf toegankelijkheidsregels kan dat nu al, en voor de formulieren ook. Voor de headers kan het pas na #8.
 
 Eén geval kan de testsite niet meten: een ontbrekende Strict-Transport-Security. De testsite draait op `http://`, en daar geeft die header terecht geen melding (US4 in [hoofdstuk 2](02-requirements.md)). Dat geval testen we dus rechtstreeks op de headerparser.
 

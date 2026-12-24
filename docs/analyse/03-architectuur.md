@@ -24,8 +24,8 @@ flowchart LR
     gebruiker["Webontwikkelaar"] --> web["apps/web<br/>webapp in React"]
     web -->|"HTTP met JSON"| api
     subgraph api["apps/api: server met Fastify"]
-        engine["packages/engine<br/>scant de pagina"]
-        security["packages/security<br/>SSRF, headers, formulieren"]
+        engine["packages/engine<br/>scant pagina en formulieren"]
+        security["packages/security<br/>SSRF en headers"]
         matching["packages/matching<br/>vergelijkt twee scans"]
         proxy["SSRF-proxy<br/>uit packages/security"]
     end
@@ -41,8 +41,8 @@ flowchart LR
 | `apps/api`          | Aanvragen controleren, scans starten, bewaren en vergelijken | Ja, op de server        |
 | PostgreSQL          | Scans, findings en vergelijkingen bewaren                    | Ja, in Docker           |
 | Chromium            | De doelpagina laden zoals een echte browser                  | Ja, gestart per scan    |
-| `packages/engine`   | Chromium besturen en axe-core uitvoeren                      | Nee, code binnen de API |
-| `packages/security` | SSRF-controle, headerparser en formuliercheck                | Nee, code binnen de API |
+| `packages/engine`   | Chromium besturen, axe-core en de formuliercheck uitvoeren   | Nee, code binnen de API |
+| `packages/security` | SSRF-controle en headerparser                                | Nee, code binnen de API |
 | `packages/matching` | Findings van twee scans koppelen                             | Nee, code binnen de API |
 
 Deze delen staan niet in het schema:
@@ -84,8 +84,8 @@ sequenceDiagram
         E->>S: start de SSRF-proxy
         E->>D: laad de pagina, via de proxy
         D-->>E: HTML en headers, via de proxy
-        E->>E: axe-core: 5 toegankelijkheidsregels
-        E->>S: headerparser en formuliercheck
+        E->>E: axe-core: 5 toegankelijkheidsregels, en formuliercheck
+        E->>S: headerparser
         S-->>E: findings
         E-->>A: alle findings
         A->>DB: bewaar findings, zet scan op "succeeded"
@@ -140,7 +140,8 @@ Een URL (`targets`) heeft scans, een scan heeft findings, en een vergelijking ko
 | SSRF-controle en proxy               | Klaar                                                     | #3            |
 | Scanner en axe-core                  | Klaar, zie [scanner.md](../scanner.md)                    | #6, #7        |
 | Scans bewaren en vergelijken         | Klaar in de terminal, met `apps/cli`                      | #30           |
-| Headerparser en formuliercheck       | Ontworpen                                                 | #8, #9        |
+| Formuliercheck                       | Klaar, zie [scanner.md](../scanner.md)                    | #9            |
+| Headerparser                         | Ontworpen                                                 | #8            |
 | Database en API                      | Datamodel en routes ontworpen, de API heeft enkel /health | #10, #11      |
 | Webapp                               | Startpagina die toont of de API bereikbaar is             | #14           |
 

@@ -10,11 +10,13 @@ import {
 } from '@wcs/shared';
 import type { Frame, Page } from 'playwright';
 
-type AxeResults = Awaited<ReturnType<AxeBuilder['analyze']>>;
+export type AxeResults = Awaited<ReturnType<AxeBuilder['analyze']>>;
 type AxeNode = AxeResults['violations'][number]['nodes'][number];
 type AccessibilityRuleId = {
   [R in RuleId]: (typeof RULES)[R]['category'] extends 'a11y' ? R : never;
 }[RuleId];
+/** Onze eigen formuliercheck draait ook via axe-core, zie forms.ts. */
+type AxeRuleId = AccessibilityRuleId | 'form-http-action';
 
 export interface AccessibilityResult {
   findings: Finding[];
@@ -43,19 +45,23 @@ export function runAxe(page: Page): Promise<AxeResults> {
 /** Voert onze vijf WCAG-regels uit op een pagina die al geladen is. */
 export async function checkAccessibility(page: Page): Promise<AccessibilityResult> {
   const results = await runAxe(page);
+  return { findings: await toFindings(page, results), axeVersion: results.testEngine.version };
+}
 
+/** Zet het resultaat van axe-core om naar ons contract. Ook gebruikt door forms.ts. */
+export async function toFindings(page: Page, results: AxeResults): Promise<Finding[]> {
   const found = [
     ...results.violations.map((rule) => ({ rule, outcome: 'violation' as Outcome })),
     ...results.incomplete.map((rule) => ({ rule, outcome: 'incomplete' as Outcome })),
   ].flatMap(({ rule, outcome }) =>
     rule.nodes.map((node) => ({
-      ruleId: rule.id as AccessibilityRuleId,
+      ruleId: rule.id as AxeRuleId,
       node,
       base: {
         outcome,
         severity: node.impact ?? rule.impact ?? ('serious' as const),
         message: rule.help,
-        details: rule.id === 'color-contrast' ? contrastDetails(node) : {},
+        details: detailsOf(rule.id as AxeRuleId, node),
       },
     })),
   );
@@ -65,7 +71,7 @@ export async function checkAccessibility(page: Page): Promise<AccessibilityResul
     found.map(({ node }) => node),
   );
 
-  const findings = found.map(({ ruleId, node, base }, i): Finding => {
+  return found.map(({ ruleId, node, base }, i): Finding => {
     // axe wijst hier naar `html`, maar de fout geldt voor de hele pagina
     if (ruleId === 'document-title') return { ...base, ruleId, element: null };
     return {
@@ -79,7 +85,6 @@ export async function checkAccessibility(page: Page): Promise<AccessibilityResul
       },
     };
   });
-  return { findings, axeVersion: results.testEngine.version };
 }
 
 /**
@@ -174,6 +179,13 @@ function readInPage({
       text: (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, maxText),
     };
   });
+}
+
+function detailsOf(ruleId: AxeRuleId, node: AxeNode): Record<string, JsonValue> {
+  if (ruleId === 'color-contrast') return contrastDetails(node);
+  if (ruleId === 'form-http-action')
+    return { target: String(node.any[0]?.data).slice(0, MAX_TEXT) };
+  return {};
 }
 
 function contrastDetails(node: AxeNode): Record<string, JsonValue> {

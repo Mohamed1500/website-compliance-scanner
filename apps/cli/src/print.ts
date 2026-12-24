@@ -19,6 +19,7 @@ export function formatFinding({ ruleId, message, element, details }: Finding, in
   return [
     `  ${index + 1}. ${PLAIN[ruleId] ?? message}${ratio}`,
     `     Regel: ${ruleId}${wcag ? ` (WCAG ${wcag})` : ''}`,
+    ...(details.target ? [`     Naar:  ${printable(String(details.target))}`] : []),
     `     Waar:  ${printable(element?.selector ?? 'hele pagina')}`,
   ].join('\n');
 }

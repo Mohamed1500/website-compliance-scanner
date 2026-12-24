@@ -38,18 +38,18 @@ pnpm dev
 
 ## Structuur
 
-| Map                   | Inhoud                                                             | Eigenaar         |
-| --------------------- | ------------------------------------------------------------------ | ---------------- |
-| `packages/shared`     | Gedeelde types, zoals `Finding`                                    | Adam             |
-| `packages/engine`     | Playwright en axe-core                                             | Ilyas            |
-| `packages/security`   | SSRF-beveiliging en headerparser (Mohamed), formuliercheck (Ilyas) | Mohamed en Ilyas |
-| `packages/matching`   | Vergelijken van twee scans                                         | Adam             |
-| `packages/evaluation` | Metingen van detectie en matching                                  | Adam en Ilyas    |
-| `apps/cli`            | `pnpm scan` en `pnpm compare`                                      | Adam             |
-| `apps/api`            | Fastify-API                                                        | Mohamed          |
-| `apps/web`            | React-frontend                                                     | Mohamed          |
-| `apps/testsite`       | Testsite met ground truth                                          | Ilyas            |
-| `docs`                | Ontwerpkeuzes en resultaten                                        | Iedereen         |
+| Map                   | Inhoud                                 | Eigenaar      |
+| --------------------- | -------------------------------------- | ------------- |
+| `packages/shared`     | Gedeelde types, zoals `Finding`        | Adam          |
+| `packages/engine`     | Playwright, axe-core en formuliercheck | Ilyas         |
+| `packages/security`   | SSRF-beveiliging en headerparser       | Mohamed       |
+| `packages/matching`   | Vergelijken van twee scans             | Adam          |
+| `packages/evaluation` | Metingen van detectie en matching      | Adam en Ilyas |
+| `apps/cli`            | `pnpm scan` en `pnpm compare`          | Adam          |
+| `apps/api`            | Fastify-API                            | Mohamed       |
+| `apps/web`            | React-frontend                         | Mohamed       |
+| `apps/testsite`       | Testsite met ground truth              | Ilyas         |
+| `docs`                | Ontwerpkeuzes en resultaten            | Iedereen      |
 
 ## Afspraken
 

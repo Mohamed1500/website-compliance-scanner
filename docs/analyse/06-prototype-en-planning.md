@@ -21,6 +21,7 @@ Daarvoor volstaat een terminal. Hoe iemand het product gebruikt, tonen we met ee
 | Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`          | #29      |
 | SSRF-beveiliging      | Weigert interne adressen, vóór en tijdens de scan                        | #3       |
 | Scanner               | Opent een URL en zoekt fouten met vijf WCAG-regels: `pnpm scan`          | #6, #7   |
+| Formuliercheck        | Meldt formulieren die via `http://` versturen, ook met `pnpm scan`       | #9       |
 | Vergelijken           | Bewaart scans en vergelijkt er twee: `pnpm compare`                      | #30      |
 | Figma-prototype       | Eerste versie van alle schermen, klikbaar. Dit is een ontwerp, geen code | #31      |
 
@@ -28,7 +29,7 @@ Daarvoor volstaat een terminal. Hoe iemand het product gebruikt, tonen we met ee
 
 | Onderdeel                             | Stand                                                            | Kaart    |
 | ------------------------------------- | ---------------------------------------------------------------- | -------- |
-| Header- en formuliercheck             | Niet gestart                                                     | #8, #9   |
+| Headercheck                           | Niet gestart                                                     | #8       |
 | Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health` | #10, #11 |
 | Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is   | #14      |
 
@@ -110,7 +111,7 @@ De demo gebruikt een aparte pagina van de testsite, `demo.html`. Na de wijziging
 | Juist antwoord en eigen algoritme | 5            | 1     | 1        |
 | Baseline                          | 3            | 3     | 3        |
 
-De headerparser (#8) en de formuliercheck (#9) maken dit niveau vollediger: dan tonen we ook securityproblemen. Ze houden de demo niet tegen.
+De formuliercheck (#9) is ook klaar. De headerparser (#8) maakt dit niveau vollediger, maar houdt de demo niet tegen.
 
 #### Niveau 3: als er tijd over is
 
@@ -130,22 +131,22 @@ De reden is de volgorde. We bouwden eerst de matching en de meting, omdat dat he
 
 De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, zodat er ook tijd is om te studeren voor de examens. Trello heeft de actuele data en verdeling.
 
-| Tegen            | Wat                                                         | Wie                |
-| ---------------- | ----------------------------------------------------------- | ------------------ |
-| Klaar            | Analyse A1 en A2                                            | Ilyas              |
-| Klaar            | Analyse A3 en A4                                            | Mohamed            |
-| Klaar            | Analyse A5 en A6                                            | Adam               |
-| Klaar            | Niveau 1: `pnpm demo`, ook getest op Windows                | Adam               |
-| Klaar            | SSRF-beveiliging (#3)                                       | Mohamed            |
-| Klaar            | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)       | Ilyas              |
-| Klaar            | Niveau 2: twee scans vergelijken (#30)                      | Adam               |
-| Voor de demo     | Niveau 2 testen op Windows                                  | Adam               |
-| 30 december      | Figma-prototype nakijken en aanpassen (#31)                 | Adam, met het team |
-| 2 januari        | Analyse nalezen (#28)                                       | Iedereen           |
-| 2 januari        | Formuliercheck (#9)                                         | Ilyas              |
-| Na #9            | Detectie meten (#13), eerst de vijf toegankelijkheidsregels | Ilyas              |
-| Als er tijd is   | #8, daarna #10, #11 en #14                                  | Mohamed            |
-| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                | Adam, met het team |
+| Tegen            | Wat                                                   | Wie                |
+| ---------------- | ----------------------------------------------------- | ------------------ |
+| Klaar            | Analyse A1 en A2                                      | Ilyas              |
+| Klaar            | Analyse A3 en A4                                      | Mohamed            |
+| Klaar            | Analyse A5 en A6                                      | Adam               |
+| Klaar            | Niveau 1: `pnpm demo`, ook getest op Windows          | Adam               |
+| Klaar            | SSRF-beveiliging (#3)                                 | Mohamed            |
+| Klaar            | Niveau 2: scanner en toegankelijkheidsregels (#6, #7) | Ilyas              |
+| Klaar            | Niveau 2: twee scans vergelijken (#30)                | Adam               |
+| Klaar            | Formuliercheck (#9)                                   | Ilyas              |
+| Voor de demo     | Niveau 2 testen op Windows                            | Adam               |
+| 30 december      | Figma-prototype nakijken en aanpassen (#31)           | Adam, met het team |
+| 2 januari        | Analyse nalezen (#28)                                 | Iedereen           |
+| Volgende stap    | Detectie meten (#13)                                  | Ilyas              |
+| Als er tijd is   | #8, daarna #10, #11 en #14                            | Mohamed            |
+| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)          | Adam, met het team |
 
 De datum van het gesprek kennen we nog niet. We weten alleen dat het na de kerstvakantie is.
 
