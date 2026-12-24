@@ -45,10 +45,10 @@ flowchart LR
 | `packages/security` | SSRF-controle, headerparser en formuliercheck                | Nee, code binnen de API |
 | `packages/matching` | Findings van twee scans koppelen                             | Nee, code binnen de API |
 
-Twee packages staan niet in het schema:
+Deze delen staan niet in het schema:
 
 - `packages/shared` bevat het finding-contract. Alle delen gebruiken die types.
-- `packages/evaluation` is ons meetprogramma ([hoofdstuk 5](05-onderzoek-en-evaluatie.md)). Het doet niet mee in een scan. Ook `apps/testsite` is alleen voor tests en de demo.
+- `packages/evaluation` is ons meetprogramma ([hoofdstuk 5](05-onderzoek-en-evaluatie.md)). Het doet niet mee in een scan. Ook `apps/testsite` en `apps/cli` staan er niet in: de testsite is voor tests en de demo, en met `apps/cli` tonen we het prototype in de terminal.
 
 ### Waarom deze verdeling?
 
@@ -139,6 +139,7 @@ Een URL (`targets`) heeft scans, een scan heeft findings, en een vergelijking ko
 | Testsite                             | Klaar                                                     | #4, #12       |
 | SSRF-controle en proxy               | Klaar                                                     | #3            |
 | Scanner en axe-core                  | Klaar, zie [scanner.md](../scanner.md)                    | #6, #7        |
+| Scans bewaren en vergelijken         | Klaar in de terminal, met `apps/cli`                      | #30           |
 | Headerparser en formuliercheck       | Ontworpen                                                 | #8, #9        |
 | Database en API                      | Datamodel en routes ontworpen, de API heeft enkel /health | #10, #11      |
 | Webapp                               | Startpagina die toont of de API bereikbaar is             | #14           |
