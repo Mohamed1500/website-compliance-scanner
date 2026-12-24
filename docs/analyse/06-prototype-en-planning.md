@@ -21,13 +21,14 @@ Daarvoor volstaat een terminal. Hoe iemand het product gebruikt, tonen we met ee
 | Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`          | #24      |
 | SSRF-beveiliging      | Weigert interne adressen, vóór en tijdens de scan                        | #3       |
 | Scanner               | Opent een URL en zoekt fouten met vijf WCAG-regels: `pnpm scan`          | #6, #7   |
+| Formuliercheck        | Meldt formulieren die via `http://` versturen, ook met `pnpm scan`       | #9       |
 | Figma-prototype       | Eerste versie van alle schermen, klikbaar. Dit is een ontwerp, geen code | #31      |
 
 ## Wat werkt nog niet?
 
 | Onderdeel                             | Stand                                                            | Kaart    |
 | ------------------------------------- | ---------------------------------------------------------------- | -------- |
-| Header- en formuliercheck             | Niet gestart                                                     | #8, #9   |
+| Headercheck                           | Niet gestart                                                     | #8       |
 | Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health` | #10, #11 |
 | Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is   | #14      |
 
@@ -102,7 +103,7 @@ De scanner (#6) en de vijf toegankelijkheidsregels (#7) zijn klaar.
 
 **Ontbreekt nog:** een commando dat twee scans bewaart en vergelijkt (#30). Een JSON-bestand volstaat zolang er geen database is.
 
-De headerparser (#8) en de formuliercheck (#9) maken dit niveau vollediger: dan tonen we ook securityproblemen. Ze houden de demo niet tegen.
+De formuliercheck (#9) is ook klaar. De headerparser (#8) maakt dit niveau vollediger, maar houdt de demo niet tegen.
 
 #### Niveau 3: als er tijd over is
 
@@ -133,7 +134,7 @@ De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, z
 | Klaar            | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)           | Ilyas                    |
 | Voor de demo     | Niveau 2: twee scans vergelijken, na #7                         | Adam                     |
 | Klaar            | SSRF-beveiliging (#3)                                           | Mohamed                  |
-| 2 januari        | Formuliercheck (#9)                                             | Ilyas                    |
+| Klaar            | Formuliercheck (#9)                                             | Ilyas                    |
 | Als er tijd is   | #8, daarna #10, #11 en #14                                      | Mohamed                  |
 | Na de scanner    | Detectie meten (#13)                                            | Ilyas                    |
 | Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                    | Adam, met het team       |

@@ -1,8 +1,8 @@
 # Scanner
 
-Trello #6 en #7. Code: `packages/engine/src`.
+Trello #6, #7 en #9. Code: `packages/engine/src`.
 
-De scanner opent één URL in een onzichtbare browser en geeft de geladen pagina door aan de controles. De vijf WCAG-regels (#7) zitten er al in. De headers (#8) en formulieren (#9) volgen.
+De scanner opent één URL in een onzichtbare browser en geeft de geladen pagina door aan de controles. De vijf WCAG-regels (#7) en de formuliercheck (#9) zitten er al in. De headers (#8) volgen.
 
 ## Wat gebeurt er bij een scan?
 
@@ -41,7 +41,19 @@ else result.errorCode; // waarom de scan mislukte
 - **We bewaren weinig.** Tekst stopt na 200 tekens, het HTML-fragment na 500. Die 500 is een voorstel uit [hoofdstuk 4](analyse/04-security-en-privacy.md).
 - **Verdwijnt een element tijdens de scan, dan mislukt de scan.** Een half resultaat zou fouten verbergen.
 
-De test vergelijkt het resultaat op alle pagina's van de testsite met `expected.json`. Alleen de drie formulierfouten ontbreken, die horen bij #9.
+De test vergelijkt het resultaat op alle pagina's van de testsite met `expected.json`.
+
+## De formuliercheck
+
+`checkForms(page)` meldt elk formulier dat gegevens via `http://` verstuurt. Iemand op hetzelfde netwerk kan die gegevens dan meelezen. De check kijkt alleen: hij vult niets in en verstuurt niets.
+
+- **We kijken naar het echte adres.** Een relatief adres zoals `/login` rekenen we eerst uit, net als de browser. Zonder `action` verstuurt een formulier naar de pagina zelf. Op een `http://`-pagina zijn zulke formulieren dus ook fout.
+- **`formaction` op een knop telt apart.** Die vervangt het adres van het formulier. We melden dan de knop, maar alleen als het een verzendknop van een formulier is.
+- **Verborgen formulieren tellen mee.** Een loginvenster kan later nog verschijnen.
+- **`method="dialog"` telt niet mee.** Zo'n formulier verstuurt niets.
+- **We lezen het attribuut, niet `form.action`.** Heeft een formulier een veld met de naam `action`, dan geeft `form.action` dat veld in plaats van het adres.
+
+De controle zelf is van ons. axe-core voert ze enkel uit als extra regel. Zo krijgen we dezelfde selectors als bij de WCAG-regels, en werken iframes en shadow DOM meteen mee. Daarom staat de code in `packages/engine` en niet in `packages/security`.
 
 ## Foutcodes
 
@@ -77,6 +89,8 @@ Gebruik `127.0.0.1` en niet `localhost`: de uitzondering geldt alleen voor preci
 
 ## Grenzen
 
+- Verstuurt JavaScript de gegevens, dan ziet de formuliercheck dat niet.
+- Met `upgrade-insecure-requests` in de CSP maakt de browser zelf `https://` van het adres. Wij melden het formulier dan toch.
 - Inhoud die later dan 500 ms na het laden verschijnt, kan ontbreken.
 - De scanner klikt nergens op. Een cookiemelding blijft dus staan en telt mee.
 - In een Docker-container kan de sandbox extra rechten nodig hebben. Dat hebben we nog niet getest.

@@ -49,10 +49,11 @@ Meer detail:
 | Klikbaar prototype in Figma              | Eerste versie. Dit is een ontwerp, geen code  |
 | SSRF-beveiliging                         | Klaar                                         |
 | Scanner met vijf WCAG-regels             | Klaar, te proberen met `pnpm scan`            |
-| Headerparser en formuliercheck           | Ontworpen, nog niet gebouwd                   |
+| Formuliercheck                           | Klaar, zit ook in `pnpm scan`                 |
+| Headerparser                             | Ontworpen, nog niet gebouwd                   |
 | Database, API en webapp                  | Ontworpen. Vandaag is er alleen een startpunt |
 
-De scanner vindt dus toegankelijkheidsfouten, maar bewaart nog geen scans en toont ze nog niet in de webapp.
+De scanner vindt dus toegankelijkheidsfouten en onveilige formulieren, maar bewaart nog geen scans en toont ze nog niet in de webapp.
 
 ## Waar wijken we af van V4?
 

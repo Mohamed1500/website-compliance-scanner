@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { type Finding, RULES, type RuleId } from '@wcs/shared';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { runAxe } from './axe.ts';
-import { checkAccessibility, scanPage } from './index.ts';
+import { checkAccessibility, checkForms, scanPage } from './index.ts';
 
 const TESTSITE = new URL('../../../apps/testsite/', import.meta.url);
 const EXPECTED: Record<string, { ruleId: string; selector: string | null }[]> = JSON.parse(
@@ -31,7 +31,32 @@ const PAGES: Record<string, string> = {
   '/geweigerd-iframe': html(
     '<iframe title="kader" src="http://10.0.0.1/"></iframe><button></button>',
   ),
-  '/goed': html('<main><h1>Alles goed</h1><button>Verstuur</button></main>'),
+  '/formulieren': html(`
+    <form id="fout-relatief" action="/login?gebruiker=jan#x">
+      <input type="hidden" name="action" value="a"><input type="hidden" name="id" value="1">
+    </form>
+    <form id="fout-zonder-action"></form>
+    <form id="fout-leeg" action=""></form>
+    <form id="fout-verborgen" action="http://example.com/" hidden></form>
+    <form id="ok" action="https://example.com/">
+      <input id="fout-input" type="submit" value="Ok" formaction=" http://example.com/">
+      <button id="ok-geen-verzendknop" type="button" formaction="http://example.com/">Ok</button>
+      <button id="ok-sluit" formmethod="dialog" formaction="http://example.com/">Ok</button>
+    </form>
+    <button id="fout-erbuiten" form="ok" formaction="http://example.com/">Ok</button>
+    <button id="ok-zonder-formulier" formaction="http://example.com/">Ok</button>
+    <form id="ok-dialog" method="DIALOG" action="http://example.com/"></form>
+    <form id="ok-mail" action="mailto:jan@example.com"></form>
+    <form id="ok-ongeldig" action="http://"></form>`),
+  '/formulier-base': html('<base href="https://example.com/"><form action="/login"></form>'),
+  '/formulier-iframe': html('<iframe title="kader" src="/pages/forms-http.html"></iframe>'),
+  '/formulier-shadow': html(`<div id="kaart"></div><script>
+    document.querySelector('#kaart').attachShadow({ mode: 'open' }).innerHTML =
+      '<form action="http://example.com/"></form>';
+  </script>`),
+  '/goed': html(
+    '<main><h1>Alles goed</h1><form action="https://example.com/"><button>Verstuur</button></form></main>',
+  ),
 };
 
 let server: Server;
@@ -64,13 +89,13 @@ afterAll(() => {
 async function findingsOf(path: string): Promise<Finding[]> {
   const result = await scanPage(
     `http://${testsite}${path}`,
-    ({ page }) => checkAccessibility(page),
+    async ({ page }) => [...(await checkAccessibility(page)).findings, ...(await checkForms(page))],
     {
       allowedTestsite: testsite,
     },
   );
   if (!result.ok) throw result.cause;
-  return result.value.findings;
+  return result.value;
 }
 
 describe.concurrent('checkAccessibility', { timeout: 30_000 }, () => {
@@ -79,10 +104,9 @@ describe.concurrent('checkAccessibility', { timeout: 30_000 }, () => {
     const found = findings.map(
       ({ ruleId, outcome, element }) => `${ruleId} ${element?.selector ?? null} ${outcome}`,
     );
-    const expected = EXPECTED[name]
-      // Formulieren horen bij #9
-      ?.filter(({ ruleId }) => ruleId !== 'form-http-action')
-      .map(({ ruleId, selector }) => `${ruleId} ${selector} violation`);
+    const expected = EXPECTED[name]?.map(
+      ({ ruleId, selector }) => `${ruleId} ${selector} violation`,
+    );
     expect(found.sort()).toEqual(expected?.sort());
   });
 
@@ -156,6 +180,45 @@ describe.concurrent('checkAccessibility', { timeout: 30_000 }, () => {
   test('een geweigerd iframe houdt de rest van de pagina niet tegen', async () => {
     const findings = await findingsOf('/geweigerd-iframe');
     expect(findings.map(({ ruleId }) => ruleId)).toEqual(['button-name']);
+  });
+
+  test('vindt elk formulier dat echt via http verstuurt', async () => {
+    const findings = await findingsOf('/formulieren');
+    expect(findings.map(({ element }) => element?.signature.id).sort()).toEqual([
+      'fout-erbuiten',
+      'fout-input',
+      'fout-leeg',
+      'fout-relatief',
+      'fout-verborgen',
+      'fout-zonder-action',
+    ]);
+    expect(findings.find(({ element }) => element?.signature.id === 'fout-relatief')).toMatchObject(
+      {
+        ruleId: 'form-http-action',
+        outcome: 'violation',
+        severity: 'serious',
+        message: 'Formulier verstuurt via http',
+        details: { target: `http://${testsite}/login` },
+        element: { signature: { tag: 'form', attributes: { action: '/login' } } },
+      },
+    );
+  });
+
+  test('een relatief adres volgt het base-element', async () => {
+    expect(await findingsOf('/formulier-base')).toEqual([]);
+  });
+
+  test('vindt formulieren in een iframe en een shadow DOM', async () => {
+    const [iframe, shadow] = await Promise.all([
+      findingsOf('/formulier-iframe'),
+      findingsOf('/formulier-shadow'),
+    ]);
+    expect(iframe.map(({ element }) => element?.selector)).toEqual([
+      'iframe >>> #form-fout-1',
+      'iframe >>> #form-fout-2',
+      'iframe >>> #formaction-fout-1',
+    ]);
+    expect(shadow.map(({ element }) => element?.selector)).toEqual(['#kaart >>> form']);
   });
 
   test('een goede pagina met een strenge CSP geeft geen fouten', async () => {

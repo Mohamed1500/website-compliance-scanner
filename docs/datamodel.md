@@ -111,7 +111,7 @@ Voor Ilyas en Mohamed.
 
 - `document-title` is paginabreed. axe-core geeft daar wel een element (`html`) terug, maar wij zetten `element: null`.
 - Meerdere problemen met één header worden één finding met een lijst in `details.problems`. Voorbeeld: `unsafe-inline` en `unsafe-eval` in de CSP.
-- `form-http-action`: één finding per element met het foute attribuut. Bij `action` is dat het `<form>`, bij `formaction` de knop. Zo staat het ook in `apps/testsite/expected.json` van Ilyas.
+- `form-http-action`: één finding per element met het foute attribuut. Bij `action` is dat het `<form>`, bij `formaction` de knop. Zonder `action` is het ook het `<form>`. `details.target` is het adres, zonder query en fragment. Zo staat het ook in `apps/testsite/expected.json` van Ilyas.
 
 **Het element**
 

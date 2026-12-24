@@ -2,6 +2,7 @@
 import { testsiteFromEnv } from '@wcs/security';
 import { type Finding, type RuleId, RULES, type ScanErrorCode } from '@wcs/shared';
 import { checkAccessibility } from './axe.ts';
+import { checkForms } from './forms.ts';
 import { scanPage } from './scan-page.ts';
 
 const ERRORS: Record<ScanErrorCode, string> = {
@@ -31,7 +32,14 @@ if (!url) {
 const start = performance.now();
 const result = await scanPage(
   url,
-  async ({ page }) => ({ title: await page.title(), ...(await checkAccessibility(page)) }),
+  async ({ page }) => {
+    const { findings, axeVersion } = await checkAccessibility(page);
+    return {
+      title: await page.title(),
+      findings: [...findings, ...(await checkForms(page))],
+      axeVersion,
+    };
+  },
   { allowedTestsite: testsiteFromEnv() },
 );
 const seconds = ((performance.now() - start) / 1000).toFixed(1);
@@ -51,9 +59,9 @@ if (result.ok) {
     incomplete.forEach(print);
   }
   console.log(
-    '\nGecontroleerd: 5 WCAG-regels. Dat bewijst niet dat de pagina volledig toegankelijk is.',
+    '\nGecontroleerd: 5 WCAG-regels en de formulieren. Dat bewijst niet dat de pagina volledig toegankelijk is.',
   );
-  console.log('De securitycontroles komen in #8 en #9.');
+  console.log('De controle van de securityheaders komt in #8.');
 } else {
   console.error(`Scan mislukt na ${seconds} s: ${ERRORS[result.errorCode]}`);
   console.error(`  Code:   ${result.errorCode}`);
@@ -68,7 +76,8 @@ function print({ ruleId, message, element, details }: Finding, index: number): v
     ? ` (${details.contrastRatio}:1, nodig: ${details.expectedContrastRatio})`
     : '';
   console.log(`  ${index + 1}. ${PLAIN[ruleId] ?? message}${ratio}`);
-  console.log(`     Regel: ${ruleId} (WCAG ${wcag})`);
+  console.log(`     Regel: ${ruleId}${wcag ? ` (WCAG ${wcag})` : ''}`);
+  if (details.target) console.log(`     Naar:  ${printable(String(details.target))}`);
   console.log(`     Waar:  ${printable(element?.selector ?? 'hele pagina')}`);
 }
 
