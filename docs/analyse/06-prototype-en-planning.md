@@ -21,16 +21,16 @@ Daarvoor volstaat een terminal. Hoe iemand het product gebruikt, tonen we met ee
 | Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`          | #29      |
 | SSRF-beveiliging      | Weigert interne adressen, vóór en tijdens de scan                        | #3       |
 | Scanner               | Opent een URL en zoekt fouten met vijf WCAG-regels: `pnpm scan`          | #6, #7   |
+| Vergelijken           | Bewaart scans en vergelijkt er twee: `pnpm compare`                      | #30      |
 | Figma-prototype       | Eerste versie van alle schermen, klikbaar. Dit is een ontwerp, geen code | #31      |
 
 ## Wat werkt nog niet?
 
-| Onderdeel                             | Stand                                                                                                            | Kaart    |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------- |
-| Header- en formuliercheck             | Niet gestart                                                                                                     | #8, #9   |
-| Twee echte scans vergelijken          | Gebouwd, wacht op review in [pull request 19](https://github.com/Mohamed1500/website-compliance-scanner/pull/19) | #30      |
-| Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health`                                                 | #10, #11 |
-| Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is                                                   | #14      |
+| Onderdeel                             | Stand                                                            | Kaart    |
+| ------------------------------------- | ---------------------------------------------------------------- | -------- |
+| Header- en formuliercheck             | Niet gestart                                                     | #8, #9   |
+| Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health` | #10, #11 |
+| Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is   | #14      |
 
 ## Wat tonen we in januari?
 
@@ -101,7 +101,7 @@ Een echte scan van onze eigen testsite, van begin tot eind.
 
 De scanner (#6) en de vijf toegankelijkheidsregels (#7) zijn klaar.
 
-**Het vergelijken is gebouwd en wacht op review** (#30, [pull request 19](https://github.com/Mohamed1500/website-compliance-scanner/pull/19)). `pnpm scan` bewaart dan elke scan als JSON-bestand, en `pnpm compare` vergelijkt de laatste twee. Een bestand volstaat zolang er geen database is. Nog te doen: testen op Windows.
+**Stand: klaar** (#30). `pnpm scan` bewaart elke scan als JSON-bestand, en `pnpm compare` vergelijkt de laatste twee. Een bestand volstaat zolang er geen database is. De demo staat stap voor stap in [scans-vergelijken.md](../scans-vergelijken.md). Nog te doen: testen op Windows, op de laptop waarmee we de demo geven.
 
 De demo gebruikt een aparte pagina van de testsite, `demo.html`. Na de wijzigingen uit het draaiboek verwachten we:
 
@@ -138,11 +138,12 @@ De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, z
 | Klaar            | Niveau 1: `pnpm demo`, ook getest op Windows                | Adam               |
 | Klaar            | SSRF-beveiliging (#3)                                       | Mohamed            |
 | Klaar            | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)       | Ilyas              |
-| In review        | Niveau 2: twee scans vergelijken (#30)                      | Adam               |
+| Klaar            | Niveau 2: twee scans vergelijken (#30)                      | Adam               |
+| Voor de demo     | Niveau 2 testen op Windows                                  | Adam               |
 | 30 december      | Figma-prototype nakijken en aanpassen (#31)                 | Adam, met het team |
 | 2 januari        | Analyse nalezen (#28)                                       | Iedereen           |
 | 2 januari        | Formuliercheck (#9)                                         | Ilyas              |
-| Na #30           | Detectie meten (#13), eerst de vijf toegankelijkheidsregels | Ilyas              |
+| Na #9            | Detectie meten (#13), eerst de vijf toegankelijkheidsregels | Ilyas              |
 | Als er tijd is   | #8, daarna #10, #11 en #14                                  | Mohamed            |
 | Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                | Adam, met het team |
 
