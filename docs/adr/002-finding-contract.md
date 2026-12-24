@@ -2,7 +2,7 @@
 
 - **Datum:** 22 december 2026
 - **Voorstel van:** Adam
-- **Status:** voorstel, te bevestigen in de review
+- **Status:** aanvaard, goedgekeurd door Mohamed in [pull request 2](https://github.com/Mohamed1500/website-compliance-scanner/pull/2)
 
 ## Context
 

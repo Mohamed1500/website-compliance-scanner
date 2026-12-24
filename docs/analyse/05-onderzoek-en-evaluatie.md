@@ -12,7 +12,7 @@ Gebeurt dat vaak, dan vertrouwt niemand de vergelijking nog. Daarom is het herke
 
 > Hoe betrouwbaar kunnen we individuele problemen tussen twee scans van dezelfde webpagina aan elkaar koppelen wanneer de DOM gewijzigd is, en hoeveel beter doet een algoritme dat meerdere kenmerken combineert het dan een eenvoudige vergelijking op regel en selector?
 
-| Deelvraag                                                                                 | Hoe beantwoorden we ze?                             | Stand op 23 december                    |
+| Deelvraag                                                                                 | Hoe beantwoorden we ze?                             | Stand op 24 december                    |
 | ----------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------- |
 | 1. Welke kenmerken van een element dragen het meest bij aan een juiste koppeling?         | Telkens één kenmerk uitschakelen en opnieuw meten   | Eerste aanwijzing, meting nog te doen   |
 | 2. Bij welke soorten DOM-wijzigingen gaat de koppeling fout, en waarom?                   | Cijfers per soort wijziging in de mutatieset        | Eerste antwoord                         |
@@ -24,20 +24,22 @@ Gebeurt dat vaak, dan vertrouwt niemand de vergelijking nog. Daarom is het herke
 
 We meten twee dingen apart: vindt de scanner de juiste problemen (detectie), en herkent hij ze in een volgende scan (matching)? Zo weten we bij een fout waar ze vandaan komt.
 
-| Onderdeel                 | Wat meet het?           | Hoe kennen we het juiste antwoord?                       | Eigenaar | Stand                       |
-| ------------------------- | ----------------------- | -------------------------------------------------------- | -------- | --------------------------- |
-| Testsite met ground truth | Detectie                | We bouwden de fouten zelf in, `expected.json` somt ze op | Ilyas    | Testsite klaar, meting niet |
-| Mutatieset                | Matching                | Het script volgt elk fout element tijdens de wijziging   | Adam     | Klaar                       |
-| Stabiliteitstest          | Matching op echte sites | Er wijzigt niets, dus elk verschil is vals               | Adam     | Semester 2                  |
-| Referentietools           | Detectie                | Geen juist antwoord, wel een vergelijking                | Ilyas    | Semester 2                  |
+| Onderdeel                 | Wat meet het?           | Hoe kennen we het juiste antwoord?                       | Eigenaar | Stand                        |
+| ------------------------- | ----------------------- | -------------------------------------------------------- | -------- | ---------------------------- |
+| Testsite met ground truth | Detectie                | We bouwden de fouten zelf in, `expected.json` somt ze op | Ilyas    | Fouten gevonden, tabel volgt |
+| Mutatieset                | Matching                | Het script volgt elk fout element tijdens de wijziging   | Adam     | Klaar                        |
+| Stabiliteitstest          | Matching op echte sites | Er wijzigt niets, dus elk verschil is vals               | Adam     | Semester 2                   |
+| Referentietools           | Detectie                | Geen juist antwoord, wel een vergelijking                | Ilyas    | Semester 2                   |
 
 ### Testsite
 
-Zeven pagina's met samen 20 bewuste fouten, en ook juiste elementen om valse meldingen te vinden. De securityheaders zijn per URL in te stellen. In een controle met axe-core en een eenvoudige formuliercheck waren de gevonden fouten precies de verwachte. Dat zegt dat de testpagina's kloppen, nog niet dat onze eigen scanner klopt: die bestaat nog niet.
+Zeven pagina's met samen 20 bewuste fouten, en ook juiste elementen om valse meldingen te vinden. De securityheaders zijn per URL in te stellen. In een controle met axe-core en een eenvoudige formuliercheck waren de gevonden fouten precies de verwachte. Dat zegt dat de testpagina's kloppen.
+
+Sinds 24 december bestaat ook onze eigen scanner. Een automatische test vergelijkt hem bij elke pull request met `expected.json`: hij vindt alle 17 toegankelijkheidsfouten en meldt niets extra. De drie formulierfouten volgen met #9.
 
 ### Mutatieset
 
-Een script neemt een pagina, voert één soort wijziging uit en legt vast welk oud probleem bij welk nieuw probleem hoort. Dat geeft 67 paren met negen soorten wijzigingen.
+Een script neemt een pagina, voert één soort wijziging uit en legt vast welk oud probleem bij welk nieuw probleem hoort. Dat geeft 67 paren met negen soorten wijzigingen. De problemen in die paren komen van onze eigen scanner, behalve de formulieren: daarvoor gebruiken we een eenvoudige check tot #9 klaar is.
 
 We verdelen de paren per pagina:
 
@@ -77,7 +79,9 @@ De laatste twee zijn voor de gebruiker het belangrijkst: dat zijn de fouten die 
 
 ### Detectie
 
-Per regel tellen we op de testsite wat de scanner juist vindt, ten onrechte meldt en mist. Daaruit volgen precision en recall per regel, voor alle tien de controles. Bij elke fout schrijven we één zin uitleg. Dit is kaart #13 en kan pas als de scanner werkt.
+Per regel tellen we op de testsite wat de scanner juist vindt, ten onrechte meldt en mist. Daaruit volgen precision en recall per regel, voor alle tien de controles. Bij elke fout schrijven we één zin uitleg. Dit is kaart #13. Voor de vijf toegankelijkheidsregels kan dat nu al, voor de securitycontroles pas na #8 en #9.
+
+Eén geval kan de testsite niet meten: een ontbrekende Strict-Transport-Security. De testsite draait op `http://`, en daar geeft die header terecht geen melding (US4 in [hoofdstuk 2](02-requirements.md)). Dat geval testen we dus rechtstreeks op de headerparser.
 
 ## Eerste cijfers
 
@@ -118,7 +122,7 @@ Op deze testset is het algoritme geslaagd volgens ons criterium. Van de 46 paren
 | Wanneer    | Wat                                                                             | Kaart                |
 | ---------- | ------------------------------------------------------------------------------- | -------------------- |
 | Klaar      | Testsite, baseline, algoritme, mutatieset, eerste cijfers van de matching       | #4, #12, #15 tot #18 |
-| Januari    | Precision en recall van de detectie per regel, zodra de scanner werkt           | #13                  |
+| Januari    | Precision en recall van de detectie per regel, de vijf WCAG-regels eerst        | #13                  |
 | Semester 2 | Kenmerken één voor één uitschakelen (deelvraag 1)                               | nog geen kaart       |
 | Semester 2 | Stabiliteitstest (deelvraag 3)                                                  | #19                  |
 | Semester 2 | Vergelijking met pa11y, Lighthouse, MDN HTTP Observatory en securityheaders.com | #22, #23             |

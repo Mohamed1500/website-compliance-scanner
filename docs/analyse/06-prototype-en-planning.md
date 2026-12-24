@@ -1,6 +1,6 @@
 # 6. Prototype en planning
 
-Dit hoofdstuk legt vast wat we in januari tonen, wat daarvoor nog ontbreekt en wat naar semester 2 gaat. Stand: 23 december 2026. De scope en de verdeling zijn een voorstel tot het team akkoord is.
+Dit hoofdstuk legt vast wat we in januari tonen, wat daarvoor nog ontbreekt en wat naar semester 2 gaat. Stand: 24 december 2026. De scope en de verdeling zijn een voorstel tot het team akkoord is.
 
 ## Doel van het prototype
 
@@ -18,18 +18,19 @@ Daarvoor volstaat een terminal. Hoe iemand het product gebruikt, tonen we met ee
 | Baseline en algoritme | Verdelen problemen in nieuw, opgelost en nog aanwezig                    | #15, #16 |
 | Mutatieset            | 67 paren van een oude en een gewijzigde pagina, met het juiste antwoord  | #17      |
 | Meting                | Vergelijkt baseline en algoritme en schrijft een rapport                 | #18      |
-| Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`          | #24      |
+| Demo van niveau 1     | Toont één paar uit de mutatieset met beide versies: `pnpm demo`          | #29      |
 | SSRF-beveiliging      | Weigert interne adressen, vóór en tijdens de scan                        | #3       |
 | Scanner               | Opent een URL en zoekt fouten met vijf WCAG-regels: `pnpm scan`          | #6, #7   |
 | Figma-prototype       | Eerste versie van alle schermen, klikbaar. Dit is een ontwerp, geen code | #31      |
 
 ## Wat werkt nog niet?
 
-| Onderdeel                             | Stand                                                            | Kaart    |
-| ------------------------------------- | ---------------------------------------------------------------- | -------- |
-| Header- en formuliercheck             | Niet gestart                                                     | #8, #9   |
-| Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health` | #10, #11 |
-| Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is   | #14      |
+| Onderdeel                             | Stand                                                                                                            | Kaart    |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------- |
+| Header- en formuliercheck             | Niet gestart                                                                                                     | #8, #9   |
+| Twee echte scans vergelijken          | Gebouwd, wacht op review in [pull request 19](https://github.com/Mohamed1500/website-compliance-scanner/pull/19) | #30      |
+| Database en API                       | Datamodel ontworpen, niet gebouwd. De API heeft alleen `/health`                                                 | #10, #11 |
+| Pagina met resultaten en vergelijking | Niet gestart. De frontend toont alleen of de API bereikbaar is                                                   | #14      |
 
 ## Wat tonen we in januari?
 
@@ -87,7 +88,7 @@ Goed voorbeeld: de pagina `webwinkel` met een extra div rond elk fout element. E
 | Baseline        | 1            | 8     | 8        |
 | Eigen algoritme | 9            | 0     | 0        |
 
-**Stand: klaar.** `pnpm demo` doet deze drie stappen, met uitleg in [matching.md](../matching.md#zelf-uitvoeren). Met `pnpm demo button-name--andere-volgorde` tonen we ook een paar waar ons algoritme fout gaat. Nog te doen: het commando testen op Windows, op de laptop waarmee we de demo geven.
+**Stand: klaar.** `pnpm demo` doet deze drie stappen, met uitleg in [matching.md](../matching.md#zelf-uitvoeren). Met `pnpm demo button-name--andere-volgorde` tonen we ook een paar waar ons algoritme fout gaat. Het commando is op 23 en 24 december getest op Windows, op de laptop van Adam.
 
 #### Niveau 2: doel
 
@@ -100,7 +101,14 @@ Een echte scan van onze eigen testsite, van begin tot eind.
 
 De scanner (#6) en de vijf toegankelijkheidsregels (#7) zijn klaar.
 
-**Ontbreekt nog:** een commando dat twee scans bewaart en vergelijkt (#30). Een JSON-bestand volstaat zolang er geen database is.
+**Het vergelijken is gebouwd en wacht op review** (#30, [pull request 19](https://github.com/Mohamed1500/website-compliance-scanner/pull/19)). `pnpm scan` bewaart dan elke scan als JSON-bestand, en `pnpm compare` vergelijkt de laatste twee. Een bestand volstaat zolang er geen database is. Nog te doen: testen op Windows.
+
+De demo gebruikt een aparte pagina van de testsite, `demo.html`. Na de wijzigingen uit het draaiboek verwachten we:
+
+| Versie                            | Nog aanwezig | Nieuw | Opgelost |
+| --------------------------------- | ------------ | ----- | -------- |
+| Juist antwoord en eigen algoritme | 5            | 1     | 1        |
+| Baseline                          | 3            | 3     | 3        |
 
 De headerparser (#8) en de formuliercheck (#9) maken dit niveau vollediger: dan tonen we ook securityproblemen. Ze houden de demo niet tegen.
 
@@ -122,30 +130,30 @@ De reden is de volgorde. We bouwden eerst de matching en de meting, omdat dat he
 
 De analyse gaat voor. De code daarna spreiden we over de rest van de vakantie, zodat er ook tijd is om te studeren voor de examens. Trello heeft de actuele data en verdeling.
 
-| Tegen            | Wat                                                             | Wie                      |
-| ---------------- | --------------------------------------------------------------- | ------------------------ |
-| Klaar            | Analyse A1 en A2                                                | Ilyas                    |
-| Klaar            | Analyse A3 en A4                                                | Mohamed                  |
-| Klaar            | Analyse A5 en A6                                                | Adam                     |
-| 2 januari        | Analyse samenvoegen en nalezen (#28)                            | Ilyas, iedereen leest na |
-| 30 december      | Figma-prototype nakijken en aanpassen (#31)                     | Adam, met het team       |
-| Voor de demo     | Niveau 1: `pnpm demo` testen op Windows (het commando is klaar) | Adam                     |
-| Klaar            | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)           | Ilyas                    |
-| Voor de demo     | Niveau 2: twee scans vergelijken, na #7                         | Adam                     |
-| Klaar            | SSRF-beveiliging (#3)                                           | Mohamed                  |
-| 2 januari        | Formuliercheck (#9)                                             | Ilyas                    |
-| Als er tijd is   | #8, daarna #10, #11 en #14                                      | Mohamed                  |
-| Na de scanner    | Detectie meten (#13)                                            | Ilyas                    |
-| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                    | Adam, met het team       |
+| Tegen            | Wat                                                         | Wie                |
+| ---------------- | ----------------------------------------------------------- | ------------------ |
+| Klaar            | Analyse A1 en A2                                            | Ilyas              |
+| Klaar            | Analyse A3 en A4                                            | Mohamed            |
+| Klaar            | Analyse A5 en A6                                            | Adam               |
+| Klaar            | Niveau 1: `pnpm demo`, ook getest op Windows                | Adam               |
+| Klaar            | SSRF-beveiliging (#3)                                       | Mohamed            |
+| Klaar            | Niveau 2: scanner en toegankelijkheidsregels (#6, #7)       | Ilyas              |
+| In review        | Niveau 2: twee scans vergelijken (#30)                      | Adam               |
+| 30 december      | Figma-prototype nakijken en aanpassen (#31)                 | Adam, met het team |
+| 2 januari        | Analyse nalezen (#28)                                       | Iedereen           |
+| 2 januari        | Formuliercheck (#9)                                         | Ilyas              |
+| Na #30           | Detectie meten (#13), eerst de vijf toegankelijkheidsregels | Ilyas              |
+| Als er tijd is   | #8, daarna #10, #11 en #14                                  | Mohamed            |
+| Voor het gesprek | Demo uitschrijven en twee keer oefenen (#24)                | Adam, met het team |
 
 De datum van het gesprek kennen we nog niet. We weten alleen dat het na de kerstvakantie is.
 
-**Beslismoment: 2 januari.** Werken #6 en #7 dan nog niet, dan tonen we niveau 1 en stoppen we niveau 2 niet meer in de demo.
+**Beslismoment vervallen.** Op 2 januari zouden we beslissen of niveau 2 in de demo past. Dat is niet meer nodig: de scanner (#6) en de regels (#7) waren op 24 december klaar.
 
 ## Naar semester 2
 
-1. Wat van de MVP nog ontbreekt, met de SSRF-beveiliging eerst.
-2. Stabiliteitstest op echte pagina's (#19). Die heeft de SSRF-beveiliging nodig.
+1. Wat van de MVP nog ontbreekt: headerparser (#8), database en API (#10, #11) en de webapp (#14).
+2. Stabiliteitstest op echte pagina's (#19). Dat kan veilig, want de SSRF-beveiliging is klaar.
 3. Vergelijking met bestaande tools (#22, #23).
 4. Matching verbeteren op de zwakke plekken uit [hoofdstuk 5](05-onderzoek-en-evaluatie.md).
 
@@ -153,14 +161,14 @@ Buiten scope blijven: meerdere pagina's crawlen, extra regels, accounts, trendgr
 
 ## Risico's
 
-| Risico                                   | Wat doen we?                                                                |
-| ---------------------------------------- | --------------------------------------------------------------------------- |
-| De scanner is niet op tijd klaar         | We tonen het Figma-prototype en niveau 1. Die hangen niet van de scanner af |
-| De demo faalt live                       | We nemen vooraf een video op                                                |
-| Kevin of Rikkert vraagt een andere scope | We passen dit hoofdstuk en Trello aan binnen 24 uur na het antwoord         |
-| De cijfers lijken te mooi                | We tonen ook de afstelset en de paren waar het algoritme fout gaat          |
+| Risico                                                            | Wat doen we?                                                        |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Het vergelijken van twee echte scans werkt niet op de demo-laptop | We tonen het Figma-prototype, niveau 1 en een losse scan            |
+| De demo faalt live                                                | We nemen vooraf een video op                                        |
+| Kevin of Rikkert vraagt een andere scope                          | We passen dit hoofdstuk en Trello aan binnen 24 uur na het antwoord |
+| De cijfers lijken te mooi                                         | We tonen ook de afstelset en de paren waar het algoritme fout gaat  |
 
 ## Link met de learning outcomes
 
-- **#eigen planning maken en volgen:** vaste data, een beslismoment en een plan als iets niet lukt.
+- **#eigen planning maken en volgen:** vaste data, een beslismoment dat we konden schrappen omdat het werk eerder klaar was, en een plan als iets niet lukt.
 - **#iteratief proces:** elk niveau werkt op zich en bouwt voort op het vorige.

@@ -80,5 +80,6 @@ Gebruik `127.0.0.1` en niet `localhost`: de uitzondering geldt alleen voor preci
 ## Grenzen
 
 - Inhoud die later dan 500 ms na het laden verschijnt, kan ontbreken.
+- Een iframe met het attribuut `sandbox`, of een `lazy` iframe onderaan de pagina, kan ontbreken in het resultaat.
 - De scanner klikt nergens op. Een cookiemelding blijft dus staan en telt mee.
 - In een Docker-container kan de sandbox extra rechten nodig hebben. Dat hebben we nog niet getest.

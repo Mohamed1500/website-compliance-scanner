@@ -1,60 +1,71 @@
-import { AxeBuilder } from '@axe-core/playwright';
+import { checkAccessibility } from '@wcs/engine';
 import {
   type ElementFinding,
-  type ElementRuleId,
+  type ElementSignature,
   type IdentifiedFinding,
-  type Severity,
   SIGNATURE_ATTRIBUTES,
 } from '@wcs/shared';
 import type { Page } from 'playwright';
 
-const AXE_REGELS = ['color-contrast', 'image-alt', 'label', 'button-name'];
-
 const URL_ATTRIBUTEN = ['action', 'formaction', 'href', 'src'];
 
 /**
- * Eenvoudige scan voor de mutatieset, tot de echte scanner klaar is (#7 en #9). Zoekt alleen de
- * regels die bij een element horen. De pagina staat al open.
+ * Scan voor de mutatieset. De WCAG-regels komen van onze eigen scanner, de formulieren van een
+ * eenvoudige check tot #9 klaar is. Paginabrede problemen meten we niet. De pagina staat al open.
  */
 export async function scanVoorMeting(page: Page, prefix: string): Promise<IdentifiedFinding[]> {
-  const { violations } = await new AxeBuilder({ page })
-    .options({ runOnly: AXE_REGELS, ancestry: true })
-    .analyze();
-
-  const findings: ElementFinding[] = [];
-  for (const { id, impact, help, nodes } of violations) {
-    for (const node of nodes) {
-      const domPath = String(node.ancestry?.[0]);
-      const finding = maakFinding(id as ElementRuleId, impact ?? 'serious', help);
-      findings.push(await finding(page, domPath, String(node.target[0])));
-    }
-  }
-
-  for (const { domPath, selector } of await zoekHttpFormulieren(page)) {
-    const finding = maakFinding('form-http-action', 'serious', 'Formulier verstuurt via http');
-    findings.push(await finding(page, domPath, selector));
-  }
-  return findings.map((finding, i) => ({ ...finding, id: `${prefix}${i + 1}` }));
-}
-
-function maakFinding(ruleId: ElementRuleId, severity: Severity, message: string) {
-  return async (page: Page, domPath: string, selector: string): Promise<ElementFinding> => ({
-    ruleId,
-    outcome: 'violation',
-    severity,
-    message,
-    details: {},
-    // De matching gebruikt het HTML-fragment niet. Leeg houdt het gegevensbestand klein.
-    element: { selector, domPath, signature: await leesKenmerken(page, domPath), htmlSnippet: '' },
+  const { findings } = await checkAccessibility(page);
+  const gevonden = findings.flatMap((finding): ElementFinding[] => {
+    if (finding.element === null || finding.outcome !== 'violation') return [];
+    const { ruleId, outcome, severity, message, element } = finding;
+    // De matching gebruikt `details` en `htmlSnippet` niet. Leeg houdt het gegevensbestand klein.
+    return [
+      { ruleId, outcome, severity, message, details: {}, element: { ...element, htmlSnippet: '' } },
+    ];
   });
+
+  return [...gevonden, ...(await zoekHttpFormulieren(page))].map((finding, i) => ({
+    ...finding,
+    id: `${prefix}${i + 1}`,
+  }));
 }
 
-/** Zie docs/datamodel.md voor de afspraken over de kenmerken. */
-function leesKenmerken(page: Page, domPath: string) {
-  return page.locator(domPath).evaluate(
-    (element, { namen, urls }) => ({
+async function zoekHttpFormulieren(page: Page): Promise<ElementFinding[]> {
+  const elementen = await page.evaluate(leesHttpFormulieren, {
+    namen: [...SIGNATURE_ATTRIBUTES],
+    urls: URL_ATTRIBUTEN,
+  });
+  return elementen.map((element) => ({
+    ruleId: 'form-http-action',
+    outcome: 'violation',
+    severity: 'serious',
+    message: 'Formulier verstuurt via http',
+    details: {},
+    element: { ...element, htmlSnippet: '' },
+  }));
+}
+
+/**
+ * Draait in de browser. Gebruikt de selectors van axe-core, zodat alle regels dezelfde soort
+ * selector hebben. Zie docs/datamodel.md voor de afspraken over de kenmerken.
+ */
+function leesHttpFormulieren({ namen, urls }: { namen: string[]; urls: string[] }) {
+  // axe-core staat nog in de pagina na de scan hierboven
+  const { axe } = window as unknown as {
+    axe: {
+      setup(): void;
+      teardown(): void;
+      utils: Record<'getSelector' | 'getAncestry', (element: Element) => string>;
+    };
+  };
+  const fout = [...document.querySelectorAll('form[action], [formaction]')].filter((element) =>
+    /^http:/i.test(element.getAttribute('formaction') ?? element.getAttribute('action') ?? ''),
+  );
+  axe.setup();
+  const gevonden = fout.map((element) => {
+    const signature: ElementSignature = {
       tag: element.localName,
-      id: element.id || null,
+      id: element.getAttribute('id') || null,
       classes: [...new Set(element.classList)].sort(),
       attributes: Object.fromEntries(
         namen.flatMap((naam) => {
@@ -65,31 +76,13 @@ function leesKenmerken(page: Page, domPath: string) {
         }),
       ),
       text: (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 200),
-    }),
-    { namen: [...SIGNATURE_ATTRIBUTES], urls: URL_ATTRIBUTEN },
-  );
-}
-
-/** Gebruikt de selectors van axe-core, zodat alle regels dezelfde soort selector hebben. */
-function zoekHttpFormulieren(page: Page): Promise<{ domPath: string; selector: string }[]> {
-  return page.evaluate(() => {
-    // axe-core staat nog in de pagina na de scan hierboven
-    const { axe } = window as unknown as {
-      axe: {
-        setup(): void;
-        teardown(): void;
-        utils: Record<'getSelector' | 'getAncestry', (element: Element) => string>;
-      };
     };
-    const fout = [...document.querySelectorAll('form[action], [formaction]')].filter((element) =>
-      /^http:/i.test(element.getAttribute('formaction') ?? element.getAttribute('action') ?? ''),
-    );
-    axe.setup();
-    const gevonden = fout.map((element) => ({
-      domPath: axe.utils.getAncestry(element),
+    return {
       selector: axe.utils.getSelector(element),
-    }));
-    axe.teardown();
-    return gevonden;
+      domPath: axe.utils.getAncestry(element),
+      signature,
+    };
   });
+  axe.teardown();
+  return gevonden;
 }

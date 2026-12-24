@@ -11,7 +11,7 @@
     "demo": "node src/matching/demo-cli.ts"
   },
   "dependencies": {
-    "@axe-core/playwright": "4.14.1",
+    "@wcs/engine": "workspace:*",
     "@wcs/matching": "workspace:*",
     "@wcs/shared": "workspace:*",
     "jsdom": "31.3.0",

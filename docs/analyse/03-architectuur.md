@@ -1,6 +1,6 @@
 # 3. Architectuur
 
-Dit hoofdstuk toont hoe het systeem in elkaar zit en wat er gebeurt tijdens een scan. We volgen de eerste twee niveaus van het C4-model [1]: eerst het systeem als één blok, daarna de delen erin. Stand: 23 december 2026.
+Dit hoofdstuk toont hoe het systeem in elkaar zit en wat er gebeurt tijdens een scan. We volgen de eerste twee niveaus van het C4-model [1]: eerst het systeem als één blok, daarna de delen erin. Stand: 24 december 2026.
 
 De schema's tonen het ontwerp van de volledige MVP. Wat daarvan al werkt, staat onder "Wat bestaat al?".
 
@@ -133,7 +133,7 @@ Een URL (`targets`) heeft scans, een scan heeft findings, en een vergelijking ko
 
 ## Wat bestaat al?
 
-| Deel                                 | Stand op 23 december 2026                                 | Kaart         |
+| Deel                                 | Stand op 24 december 2026                                 | Kaart         |
 | ------------------------------------ | --------------------------------------------------------- | ------------- |
 | Finding-contract, matching en meting | Klaar                                                     | #2, #15 – #18 |
 | Testsite                             | Klaar                                                     | #4, #12       |
