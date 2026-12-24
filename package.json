@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
     "demo": "pnpm --silent --filter @wcs/evaluation demo",
+    "scan": "pnpm --silent --filter @wcs/engine scan",
     "build": "pnpm --filter @wcs/web build",
     "lint": "biome lint .",
     "format": "biome format --write .",
