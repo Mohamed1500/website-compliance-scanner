@@ -4,7 +4,18 @@ Final Work van Adam Jaidi, Ilyas Fariss en Mohamed Machmache (Erasmushogeschool 
 
 De app scant één URL op vijf toegankelijkheidsregels en vijf securitychecks, bewaart het resultaat en toont bij een volgende scan welke problemen nieuw, opgelost of nog aanwezig zijn.
 
-## Nodig
+## Snel proberen
+
+Hiervoor heb je alleen Node.js en pnpm nodig, geen Docker.
+
+```
+pnpm install
+pnpm demo
+```
+
+`pnpm demo` toont hoe ons algoritme twee versies van een pagina vergelijkt. Zelf een pagina scannen, wijzigen en vergelijken doe je met `pnpm scan` en `pnpm compare`: zie [de demo stap voor stap](docs/scans-vergelijken.md#demo-stap-voor-stap).
+
+## Nodig voor de volledige app
 
 - [Node.js 24](https://nodejs.org/en/download)
 - pnpm: `npm install -g pnpm`
@@ -27,17 +38,18 @@ pnpm dev
 
 ## Structuur
 
-| Map                   | Inhoud                                         | Eigenaar      |
-| --------------------- | ---------------------------------------------- | ------------- |
-| `packages/shared`     | Gedeelde types, zoals `Finding`                | Adam          |
-| `packages/engine`     | Playwright en axe-core                         | Ilyas         |
-| `packages/security`   | SSRF-beveiliging, headerparser, formuliercheck | Mohamed       |
-| `packages/matching`   | Vergelijken van twee scans                     | Adam          |
-| `packages/evaluation` | Metingen van detectie en matching              | Adam en Ilyas |
-| `apps/api`            | Fastify-API                                    | Mohamed       |
-| `apps/web`            | React-frontend                                 | Mohamed       |
-| `apps/testsite`       | Testsite met ground truth                      | Ilyas         |
-| `docs`                | Ontwerpkeuzes en resultaten                    | Iedereen      |
+| Map                   | Inhoud                                                             | Eigenaar         |
+| --------------------- | ------------------------------------------------------------------ | ---------------- |
+| `packages/shared`     | Gedeelde types, zoals `Finding`                                    | Adam             |
+| `packages/engine`     | Playwright en axe-core                                             | Ilyas            |
+| `packages/security`   | SSRF-beveiliging en headerparser (Mohamed), formuliercheck (Ilyas) | Mohamed en Ilyas |
+| `packages/matching`   | Vergelijken van twee scans                                         | Adam             |
+| `packages/evaluation` | Metingen van detectie en matching                                  | Adam en Ilyas    |
+| `apps/cli`            | `pnpm scan` en `pnpm compare`                                      | Adam             |
+| `apps/api`            | Fastify-API                                                        | Mohamed          |
+| `apps/web`            | React-frontend                                                     | Mohamed          |
+| `apps/testsite`       | Testsite met ground truth                                          | Ilyas            |
+| `docs`                | Ontwerpkeuzes en resultaten                                        | Iedereen         |
 
 ## Afspraken
 
