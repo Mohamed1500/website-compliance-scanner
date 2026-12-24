@@ -14,11 +14,12 @@ De testsite staat dan op http://localhost:4000. `pnpm dev` start hem ook, samen 
 
 ## URL's
 
-| URL                 | Wat krijg je?                                                    |
-| ------------------- | ---------------------------------------------------------------- |
-| `/pages/label.html` | Een testpagina uit de map `pages`, zonder securityheaders        |
-| `/headers`          | Een lege pagina met precies de securityheaders die je zelf kiest |
-| `/redirect?to=…`    | Een omleiding (302) naar een pad of een http(s)-URL              |
+| URL                 | Wat krijg je?                                                               |
+| ------------------- | --------------------------------------------------------------------------- |
+| `/pages/label.html` | Een testpagina uit de map `pages`, zonder securityheaders                   |
+| `/pages/demo.html`  | Pagina voor de demo. Deze mag je wijzigen, ze staat niet in `expected.json` |
+| `/headers`          | Een lege pagina met precies de securityheaders die je zelf kiest            |
+| `/redirect?to=…`    | Een omleiding (302) naar een pad of een http(s)-URL                         |
 
 ### `/headers`
 

@@ -1,0 +1,11 @@
+{
+  "name": "@wcs/cli",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@wcs/engine": "workspace:*",
+    "@wcs/matching": "workspace:*",
+    "@wcs/security": "workspace:*",
+    "@wcs/shared": "workspace:*"
+  }
+}

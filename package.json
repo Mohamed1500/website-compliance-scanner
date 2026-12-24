@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
     "demo": "pnpm --silent --filter @wcs/evaluation demo",
-    "scan": "pnpm --silent --filter @wcs/engine scan",
+    "scan": "node apps/cli/src/scan-cli.ts",
+    "compare": "node apps/cli/src/compare-cli.ts",
     "build": "pnpm --filter @wcs/web build",
     "lint": "biome lint .",
     "format": "biome format --write .",
